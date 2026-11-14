@@ -119,8 +119,9 @@ export const en: Dictionary = {
           { name: "Incremental ingestion", status: "applied" },
           { name: "Pandas", status: "applied" },
           { name: "DuckDB", status: "applied" },
+          { name: "CDC", status: "studied" },
         ],
-        context: "Central Bank SGS API with a watermark; Olist CSVs validated against contracts.",
+        context: "Central Bank SGS API with a watermark; Olist CSVs validated against contracts. CDC in the certificate courses.",
       },
       {
         domain: "Transformation and quality",
@@ -130,8 +131,10 @@ export const en: Dictionary = {
           { name: "Data tests", status: "applied" },
           { name: "Grain-based modeling (fact + mart)", status: "applied" },
           { name: "Dimensional modeling", status: "studied" },
+          { name: "Data Vault", status: "studied" },
+          { name: "Great Expectations", status: "studied" },
         ],
-        context: "Silver and Gold layers in dbt, with explicit grain and reconciliation between layers.",
+        context: "Silver and Gold layers in dbt, with explicit grain and reconciliation between layers. Great Expectations in a certificate lab.",
       },
       {
         domain: "Orchestration",
@@ -139,13 +142,25 @@ export const en: Dictionary = {
         context: "DAG ingest_bronze → build_and_test_models → publish_gold.",
       },
       {
+        domain: "Distributed processing and streaming",
+        items: [
+          { name: "Apache Spark", status: "studied" },
+          { name: "Spark SQL", status: "studied" },
+          { name: "Amazon EMR", status: "studied" },
+          { name: "Amazon Kinesis", status: "studied" },
+        ],
+        context: "DataFrame and Spark SQL demos and ETL in Glue Studio, in the certificate courses.",
+      },
+      {
         domain: "Databases and storage",
         items: [
           { name: "PostgreSQL", status: "applied" },
           { name: "Parquet", status: "applied" },
           { name: "Amazon S3", status: "studied" },
+          { name: "Amazon Redshift", status: "studied" },
+          { name: "Lakehouse and Apache Iceberg", status: "studied" },
         ],
-        context: "Publication to Postgres (Neon) with a least-privilege role.",
+        context: "Publication to Postgres (Neon) with a least-privilege role. Data lakes, lakehouses and warehouses in the courses.",
       },
       {
         domain: "Cloud",
@@ -154,8 +169,11 @@ export const en: Dictionary = {
           { name: "Glue", status: "studied" },
           { name: "Athena", status: "studied" },
           { name: "Lambda", status: "studied" },
+          { name: "RDS", status: "studied" },
+          { name: "Terraform", status: "studied" },
+          { name: "CloudWatch", status: "studied" },
         ],
-        context: "Also IAM, VPC and RDS, in the certificate's courses and labs.",
+        context: "ETL lab RDS → Glue → S3 → Athena and infrastructure with Terraform; also IAM and VPC.",
       },
       {
         domain: "Software engineering",

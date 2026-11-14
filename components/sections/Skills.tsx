@@ -60,7 +60,7 @@ export function Skills({
           {/* completa a última linha da grade com o que está sendo estudado agora */}
           <StaggerItem
             index={t.groups.length}
-            className="flex flex-col justify-end bg-ink-900 p-6 sm:col-span-1 md:p-7 lg:col-span-2"
+            className="flex flex-col justify-end bg-ink-900 p-6 sm:col-span-2 md:p-7 lg:col-span-1"
           >
             <p className="font-mono text-xs text-brand">{learning.label}</p>
             <p className="mt-2 text-[15px] leading-[1.6] text-text-soft">{learning.text}</p>
