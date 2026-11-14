@@ -64,6 +64,11 @@ const components: MDXComponents = {
       {children}
     </td>
   ),
+  pre: ({ children }) => (
+    <pre className="mt-6 max-w-full overflow-x-auto rounded-xl border border-line bg-ink-900 p-5 font-mono text-[13px] leading-[1.7] text-text-soft [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[13px]">
+      {children}
+    </pre>
+  ),
   code: ({ children }) => (
     <code className="rounded bg-ink-850 px-1.5 py-0.5 font-mono text-[0.88em] text-text-soft">
       {children}

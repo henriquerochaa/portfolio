@@ -7,6 +7,8 @@ export interface ProjectSummary {
   kicker: string;
   title: string;
   summary: string;
+  /** número de destaque do card, com legenda */
+  metric: { value: string; caption: string };
   facts: { label: string; text: string }[];
   stack: string[];
   repo: string;
@@ -22,7 +24,8 @@ export interface Dictionary {
   meta: { title: string; description: string };
   skipLink: string;
   nav: {
-    home: string;
+    label: string;
+    homeSuffix: string;
     projects: string;
     about: string;
     contact: string;
@@ -35,9 +38,11 @@ export interface Dictionary {
   };
   hero: {
     name: string;
+    role: string;
     eyebrow: string;
     title: string;
     lead: string;
+    logistics: string;
     ctaProjects: string;
     ctaCv: string;
     ctaContact: string;
@@ -92,6 +97,7 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     paragraphs: string[];
+    goal: string;
     photoAlt: string;
   };
   contact: {
@@ -102,6 +108,10 @@ export interface Dictionary {
     linkedin: string;
     github: string;
     cv: string;
+    copy: string;
+    copied: string;
+    channels: { email: string; linkedin: string; github: string; location: string };
+    location: string;
   };
   footer: { tagline: string };
   caseStudy: {
@@ -110,8 +120,9 @@ export interface Dictionary {
     sections: string;
     diagramTitle: string;
     diagramHint: string;
-    diagramOrchestration: string;
     nextProject: string;
+    code: string;
   };
+  notFound: { title: string; text: string; home: string };
   external: string;
 }

@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   pageExtensions: ["ts", "tsx", "mdx"],
   images: { unoptimized: true },
+  experimental: { globalNotFound: true },
 };
 
 const withMDX = createMDX({

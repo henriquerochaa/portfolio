@@ -30,12 +30,12 @@ export interface Diagram {
 }
 
 export const NODE_W = 132;
-export const NODE_H = 64;
+export const NODE_H = 72;
 
 /** Fonte: README de github.com/henriquerochaa/olist-delivery-review-pipeline */
 const olist: Diagram = {
-  viewBox: { w: 1000, h: 330 },
-  order: ["csv", "contracts", "bronze", "silver", "gold", "neon", "airflow"],
+  viewBox: { w: 1120, h: 340 },
+  order: ["csv", "contracts", "bronze", "silver", "gold", "gate", "neon", "airflow"],
   source: {
     pt: "Conferido com o README do repositório.",
     en: "Checked against the repository README.",
@@ -43,7 +43,7 @@ const olist: Diagram = {
   nodes: [
     {
       id: "csv",
-      x: 80,
+      x: 70,
       y: 100,
       label: { pt: "CSVs Olist", en: "Olist CSVs" },
       sub: { pt: "8 fontes", en: "8 sources" },
@@ -55,7 +55,7 @@ const olist: Diagram = {
     },
     {
       id: "contracts",
-      x: 248,
+      x: 232,
       y: 100,
       label: { pt: "Contratos", en: "Contracts" },
       sub: { pt: "YAML", en: "YAML" },
@@ -66,7 +66,7 @@ const olist: Diagram = {
     },
     {
       id: "bronze",
-      x: 416,
+      x: 394,
       y: 100,
       label: { pt: "Bronze", en: "Bronze" },
       sub: { pt: "Parquet", en: "Parquet" },
@@ -77,7 +77,7 @@ const olist: Diagram = {
     },
     {
       id: "silver",
-      x: 584,
+      x: 556,
       y: 100,
       label: { pt: "Silver", en: "Silver" },
       sub: { pt: "views dbt", en: "dbt views" },
@@ -89,7 +89,7 @@ const olist: Diagram = {
     },
     {
       id: "gold",
-      x: 752,
+      x: 718,
       y: 100,
       label: { pt: "Gold", en: "Gold" },
       sub: { pt: "tabelas dbt", en: "dbt tables" },
@@ -100,20 +100,31 @@ const olist: Diagram = {
       tone: "accent",
     },
     {
+      id: "gate",
+      x: 880,
+      y: 100,
+      label: { pt: "Trava de publicação", en: "Publish gate" },
+      sub: { pt: "run_results.json", en: "run_results.json" },
+      responsibility: {
+        pt: "Antes de carregar, confere o run_results.json do último dbt build: precisa ser completo, sem item reprovado e do mesmo lote. A Gold não pode ser mais antiga que a última publicada.",
+        en: "Before loading, it checks the run_results.json of the last dbt build: it must be complete, with no failed item and from the same batch. Gold can't be older than the last published one.",
+      },
+    },
+    {
       id: "neon",
-      x: 920,
+      x: 1042,
       y: 100,
       label: { pt: "Postgres", en: "Postgres" },
       sub: { pt: "Neon · schema gold", en: "Neon · gold schema" },
       responsibility: {
-        pt: "publish_gold copia as tabelas Gold numa única transação, com contagens reconciliadas e role de privilégio mínimo. Recusa dbt build parcial ou reprovado e Gold mais antiga que a publicada.",
-        en: "publish_gold copies the Gold tables in a single transaction, with reconciled counts and a least-privilege role. It refuses a partial or failed dbt build and a Gold older than the published one.",
+        pt: "publish_gold copia as duas tabelas Gold para o schema gold numa única transação (full refresh), com contagens reconciliadas e uma role de privilégio mínimo.",
+        en: "publish_gold copies both Gold tables to the gold schema in a single transaction (full refresh), with reconciled counts and a least-privilege role.",
       },
     },
     {
       id: "airflow",
-      x: 584,
-      y: 260,
+      x: 556,
+      y: 270,
       label: { pt: "Airflow", en: "Airflow" },
       sub: { pt: "DAG manual", en: "manual DAG" },
       responsibility: {
@@ -128,10 +139,11 @@ const olist: Diagram = {
     { from: "contracts", to: "bronze" },
     { from: "bronze", to: "silver" },
     { from: "silver", to: "gold" },
-    { from: "gold", to: "neon" },
+    { from: "gold", to: "gate" },
+    { from: "gate", to: "neon" },
     { from: "airflow", to: "bronze", kind: "control" },
     { from: "airflow", to: "gold", kind: "control" },
-    { from: "airflow", to: "neon", kind: "control" },
+    { from: "airflow", to: "gate", kind: "control" },
   ],
 };
 
@@ -256,6 +268,7 @@ const bcb: Diagram = {
     { from: "bronze", to: "rejected" },
     { from: "silver", to: "gold" },
     { from: "gold", to: "checks" },
+    { from: "silver", to: "checks" },
     { from: "rejected", to: "checks" },
     { from: "checks", to: "publish", label: { pt: "passou", en: "pass" } },
     { from: "checks", to: "fail", kind: "control", label: { pt: "falhou", en: "fail" } },

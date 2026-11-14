@@ -6,15 +6,16 @@ export const pt: Dictionary = {
   meta: {
     title: "Henrique Daniel da Rocha | Engenharia de Dados",
     description:
-      "Portfólio de Henrique Daniel da Rocha: pipelines de dados com Python, SQL, dbt, DuckDB e Airflow, construídos com fundamentos de Engenharia de Software.",
+      "Henrique Daniel da Rocha, formando em Engenharia de Software, busca a primeira vaga em dados. Dois pipelines com Python, SQL, dbt e Airflow, com testes.",
   },
   skipLink: "Pular para o conteúdo",
   nav: {
-    home: "Henrique Daniel da Rocha, início",
+    label: "Principal",
+    homeSuffix: "início",
     projects: "Projetos",
     about: "Sobre",
     contact: "Contato",
-    cv: "Currículo PDF",
+    cv: "Currículo (PDF)",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
     menuTitle: "Menu",
@@ -23,21 +24,23 @@ export const pt: Dictionary = {
   },
   hero: {
     name: "Henrique Daniel da Rocha",
+    role: "Engenheiro de Dados júnior",
     eyebrow: "Data Engineering · Software Engineering",
-    title: "Transformando dados em sistemas confiáveis.",
-    lead: "Desenvolvo pipelines de dados e soluções de processamento com Python, SQL e tecnologias cloud, usando fundamentos de Engenharia de Software para construir sistemas confiáveis e sustentáveis.",
-    ctaProjects: "Explorar projetos",
-    ctaCv: "Currículo PDF",
+    title: "Pipelines de dados que só publicam o que passa nas verificações.",
+    lead: "Formando em Engenharia de Software (UniBrasil, 2026) e em busca da primeira vaga em Engenharia de Dados. Construo pipelines batch e incrementais com Python, SQL, dbt e Airflow, com contratos de dados e testes automatizados.",
+    logistics: "Curitiba, PR · presencial, híbrido ou remoto",
+    ctaProjects: "Ver projetos",
+    ctaCv: "Currículo (PDF)",
     ctaContact: "Contato",
-    stackLabel: "Tecnologias principais",
-    stack: ["Python", "SQL", "AWS", "dbt", "Airflow"],
+    stackLabel: "Tecnologias usadas nos projetos",
+    stack: ["Python", "SQL", "dbt", "Airflow", "DuckDB", "PostgreSQL"],
     credential: {
       label: "Certificado profissional",
       title: "DeepLearning.AI Data Engineering · AWS",
       verify: "Verificar na Coursera",
     },
     trace: {
-      label: "Como um dado avança nos meus pipelines",
+      label: "Como os dados passam pelos meus pipelines",
       stages: [
         { name: "Fonte", note: "API ou CSV, validado por contrato" },
         { name: "Bronze", note: "dado bruto, com lote e horário" },
@@ -49,20 +52,24 @@ export const pt: Dictionary = {
   },
   projects: {
     eyebrow: "Projetos",
-    title: "Projetos selecionados",
+    title: "Dois pipelines, documentados de ponta a ponta",
     lead: "Projetos pessoais com código aberto. Cada um documenta a arquitetura, as decisões, os testes e as limitações conhecidas.",
     caseStudy: "Ver estudo de caso",
     repo: "Repositório",
     items: [
       {
         slug: "olist",
-        kicker: "Pipeline batch · dbt · Airflow · PostgreSQL",
+        kicker: "Batch · dados públicos da Olist",
         title: "Olist Delivery Review Pipeline",
         summary:
-          "Leva dados públicos de pedidos, entregas e avaliações do CSV bruto até tabelas analíticas publicadas no Postgres, para medir como o prazo de entrega se relaciona com a nota do cliente.",
+          "Leva dados públicos de pedidos e avaliações do CSV bruto até tabelas analíticas publicadas no Postgres, para medir como o prazo de entrega se relaciona com a nota do cliente.",
+        metric: {
+          value: "2,27 vs 4,29",
+          caption: "nota média dos pedidos atrasados contra os entregues antes do prazo (99.441 pedidos; descritivo, não causal)",
+        },
         facts: [
-          { label: "Resultado", text: "Pedidos atrasados têm nota média 2,27, contra 4,29 nos entregues antes do prazo (99.441 pedidos; descritivo, não causal)." },
-          { label: "Qualidade", text: "Contratos YAML nas 8 fontes, 54 testes pytest e dbt build com 29 verificações aprovadas." },
+          { label: "Qualidade", text: "Contratos YAML nas 8 fontes, 54 testes pytest e dbt build com 29 itens aprovados (modelos, testes de dados e unitários)." },
+          { label: "Escopo", text: "As 8 fontes passam por contrato na Bronze; a análise usa pedidos e avaliações." },
           { label: "Limitações", text: "Execução manual e sem CI; cada CSV é lido inteiro em memória; publicação em full refresh." },
         ],
         stack: ["Python", "Pandas", "dbt", "DuckDB", "Airflow", "PostgreSQL"],
@@ -70,14 +77,18 @@ export const pt: Dictionary = {
       },
       {
         slug: "bcb",
-        kicker: "Ingestão incremental · API · validação",
+        kicker: "Incremental · API do Banco Central",
         title: "BCB Indicators Pipeline",
         summary:
-          "Ingere três séries do Banco Central (dólar PTAX, meta Selic e IPCA) de forma incremental, relendo uma janela recente para capturar revisões e publicando só o que passa nas verificações.",
+          "Ingere três séries do Banco Central (dólar PTAX, meta Selic e IPCA) de forma incremental, relendo uma janela recente a cada execução e publicando só o que passa nas verificações.",
+        metric: {
+          value: "18.613 linhas",
+          caption: "na carga inicial, zero rejeitadas, e 389 meses de indicadores na camada Gold",
+        },
         facts: [
-          { label: "Resultado", text: "Carga inicial de 18.613 linhas, zero rejeitadas, e 389 meses de indicadores na camada Gold." },
-          { label: "Revisões", text: "A conta precisa fechar: Bronze 18.669 = Silver 18.613 + 56 linhas sobrescritas por revisão." },
-          { label: "Limitações", text: "Sem retry para respostas 5xx; revisões anteriores à janela exigem carga completa; sem execuções simultâneas." },
+          { label: "Reconciliação", text: "A conta precisa fechar: Bronze 18.669 = Silver 18.613 + 0 rejeitadas + 56 linhas relidas da janela." },
+          { label: "Ingestão", text: "Marca-d'água com releitura de 30 dias (90 no IPCA); só o 404 \"Value(s) not found\" significa sem dados novos." },
+          { label: "Limitações", text: "Sem retry para respostas 5xx; correções anteriores à janela exigem carga completa; sem execuções simultâneas." },
         ],
         stack: ["Python", "httpx", "DuckDB", "Parquet", "SQL", "GitHub Actions"],
         repo: "https://github.com/henriquerochaa/indicadores-bcb-pipeline",
@@ -86,11 +97,11 @@ export const pt: Dictionary = {
   },
   skills: {
     eyebrow: "Competências",
-    title: "Competências técnicas",
-    lead: "Agrupadas pela responsabilidade dentro de um pipeline. A marcação mostra onde cada tecnologia foi aplicada em projeto e o que vem de estudo.",
-    legendApplied: "Aplicada em projeto",
+    title: "O que já usei em projeto e o que estudei",
+    lead: "Agrupadas pela etapa do pipeline em que atuam. A marcação separa o que já usei em projeto do que conheço de cursos e labs.",
+    legendApplied: "Usada em projeto",
     legendStudied: "Estudada em cursos e labs",
-    statusApplied: "aplicada",
+    statusApplied: "usada em projeto",
     statusStudied: "estudada",
     groups: [
       {
@@ -105,19 +116,22 @@ export const pt: Dictionary = {
         domain: "Ingestão e processamento",
         items: [
           { name: "APIs REST", status: "applied" },
+          { name: "Ingestão incremental", status: "applied" },
           { name: "Pandas", status: "applied" },
           { name: "DuckDB", status: "applied" },
         ],
-        context: "API SGS do Banco Central; CSVs da Olist validados por contrato.",
+        context: "API SGS do Banco Central com marca-d'água; CSVs da Olist validados por contrato.",
       },
       {
-        domain: "Transformação e modelagem",
+        domain: "Transformação e qualidade",
         items: [
           { name: "dbt", status: "applied" },
-          { name: "Modelagem dimensional", status: "applied" },
           { name: "ETL / ELT", status: "applied" },
+          { name: "Testes de dados", status: "applied" },
+          { name: "Modelagem por grão (fato + mart)", status: "applied" },
+          { name: "Modelagem dimensional", status: "studied" },
         ],
-        context: "Camadas Silver e Gold no dbt, com grão explícito por tabela.",
+        context: "Camadas Silver e Gold no dbt, com grão explícito e reconciliação entre camadas.",
       },
       {
         domain: "Orquestração",
@@ -135,15 +149,20 @@ export const pt: Dictionary = {
       },
       {
         domain: "Cloud",
-        items: [{ name: "AWS", status: "studied" }],
-        context: "S3, IAM, VPC, RDS, Glue, Athena e Lambda em cursos e labs.",
+        items: [
+          { name: "AWS", status: "studied" },
+          { name: "Glue", status: "studied" },
+          { name: "Athena", status: "studied" },
+          { name: "Lambda", status: "studied" },
+        ],
+        context: "Também IAM, VPC e RDS, em cursos e labs do certificado.",
       },
       {
         domain: "Engenharia de Software",
         items: [
           { name: "Git", status: "applied" },
           { name: "Testes automatizados", status: "applied" },
-          { name: "GitHub Actions", status: "applied" },
+          { name: "CI com GitHub Actions", status: "applied" },
           { name: "Django", status: "studied" },
           { name: "Django REST Framework", status: "studied" },
         ],
@@ -153,11 +172,11 @@ export const pt: Dictionary = {
   },
   education: {
     eyebrow: "Formação",
-    title: "Formação e certificações",
+    title: "Formação, certificado e sala de aula",
     degree: {
       label: "Graduação",
       title: "Engenharia de Software",
-      detail: "UniBrasil · conclusão em 2026",
+      detail: "UniBrasil · bacharelado · conclusão em 2026",
     },
     certificate: {
       label: "Certificado profissional",
@@ -181,7 +200,7 @@ export const pt: Dictionary = {
       title: "Professor de Programação",
       org: "Curso Técnico em Desenvolvimento de Sistemas · SEED-PR (Secretaria da Educação do Paraná)",
       period: "2025 – atual",
-      detail: "Aulas de Python e Django, revisão de código com os alunos, depuração e boas práticas de desenvolvimento.",
+      detail: "Ensino Python e Django, reviso código com os alunos, conduzo depuração em sala e explico decisões técnicas para iniciantes.",
     },
     learning: {
       label: "Estudando agora",
@@ -191,23 +210,27 @@ export const pt: Dictionary = {
   },
   about: {
     eyebrow: "Sobre",
-    title: "Engenharia de software como base, dados como foco.",
+    title: "Da Engenharia de Software para os dados.",
     paragraphs: [
-      "Me formo em Engenharia de Software pela UniBrasil em 2026. Ao longo do curso, o interesse foi se concentrando em Engenharia de Dados: como os dados chegam, como são transformados e o que é preciso para que fiquem confiáveis o bastante para sustentar decisões.",
-      "Desde 2025 dou aulas de programação no curso técnico em Desenvolvimento de Sistemas da rede estadual do Paraná. Explicar código para outras pessoas reforçou o critério que levo para os meus projetos: preferir o que é legível, testado e fácil de justificar.",
-      "Aprendo construindo. Nos pipelines, começo pelo grão e pelos contratos dos dados, valido antes de publicar e mantenho a arquitetura do tamanho do problema. Cada projeto registra o que foi feito, os trade-offs e as limitações conhecidas.",
-      "Procuro minha primeira posição em Engenharia de Dados, ou em uma função de software com atuação próxima a dados.",
+      "Termino Engenharia de Software na UniBrasil em 2026. Durante o curso, fui sendo puxado para a parte dos dados: entender de onde eles vêm e o que precisa acontecer para que um número numa tabela mereça confiança.",
+      "Desde 2025 dou aula de programação no curso técnico em Desenvolvimento de Sistemas da rede estadual do Paraná. Revisar código com os alunos mudou o jeito como escrevo o meu: se uma decisão é difícil de explicar, eu volto e refaço.",
+      "Os dois pipelines deste site são onde coloco isso em prática. Começo definindo o grão e o contrato de cada fonte, e nada é publicado sem passar pelas verificações. Não uso ferramenta que o volume de dados não pede, e deixo registrado o que cada projeto ainda não faz, porque isso diz tanto sobre ele quanto o que funciona.",
     ],
+    goal: "Procuro minha primeira vaga em Engenharia de Dados, ou uma função de desenvolvimento que trabalhe perto de dados.",
     photoAlt: "Retrato de Henrique Daniel da Rocha, de camisa preta, em um escritório com estante e monitor ao fundo.",
   },
   contact: {
     eyebrow: "Contato",
-    title: "Vamos conversar?",
-    lead: "Estou aberto a oportunidades júnior em Engenharia de Dados e a funções de software com atuação em dados.",
+    title: "Fale comigo",
+    lead: "Se você tem uma vaga júnior em dados ou quer conversar sobre um dos projetos, me mande um e-mail ou uma mensagem no LinkedIn.",
     email: "Enviar e-mail",
     linkedin: "LinkedIn",
     github: "GitHub",
-    cv: "Currículo PDF",
+    cv: "Currículo (PDF)",
+    copy: "Copiar e-mail",
+    copied: "E-mail copiado",
+    channels: { email: "E-mail", linkedin: "LinkedIn", github: "GitHub", location: "Local" },
+    location: "Curitiba, PR · presencial, híbrido ou remoto",
   },
   footer: { tagline: "Data Engineering · Software Engineering" },
   caseStudy: {
@@ -216,8 +239,13 @@ export const pt: Dictionary = {
     sections: "Nesta página",
     diagramTitle: "Arquitetura do pipeline",
     diagramHint: "Selecione uma etapa para ver a responsabilidade dela.",
-    diagramOrchestration: "orquestra",
     nextProject: "Próximo projeto",
+    code: "Código",
+  },
+  notFound: {
+    title: "Página não encontrada",
+    text: "O endereço pode ter mudado. Volte ao início para ver os projetos.",
+    home: "Ir para o início",
   },
   external: "(abre em nova aba)",
 };

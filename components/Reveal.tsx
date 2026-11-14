@@ -1,71 +1,91 @@
 "use client";
 
-import { MotionConfig, motion, type Variants } from "motion/react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
-const EASE = [0.23, 1, 0.32, 1] as const;
-
-/** Respeita prefers-reduced-motion: mantém só a opacidade, sem deslocamento. */
-export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+/**
+ * Revelação no scroll sem biblioteca: CSS faz a transição, um IntersectionObserver
+ * marca data-shown uma única vez. O estado oculto só vale com a classe .js no <html>
+ * (posta por script inline no <head>), então o conteúdo nunca fica invisível sem JS.
+ */
+function useReveal<T extends HTMLElement>(threshold = 0.15) {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.dataset.shown = "";
+          io.disconnect();
+        }
+      },
+      { threshold },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return ref;
 }
 
-/** Scroll reveal: fade + 16px, uma única vez (400–550 ms). */
+type Tag = "div" | "section" | "article";
+
+/** Scroll reveal: fade + 16px, uma vez (480 ms). */
 export function Reveal({
   children,
   className,
   delay = 0,
-  as = "div",
+  as: As = "div",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
-  as?: "div" | "section" | "li" | "article";
+  as?: Tag;
 }) {
-  const Tag = motion[as];
+  const ref = useReveal<HTMLDivElement>();
   return (
-    <Tag
+    <As
+      ref={ref}
       data-reveal=""
       className={className}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.48, ease: EASE, delay }}
+      style={delay ? ({ "--d": `${delay}s` } as React.CSSProperties) : undefined}
     >
       {children}
-    </Tag>
+    </As>
   );
 }
 
-const group: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.065 } },
-};
-const item: Variants = {
-  hidden: { opacity: 0, y: 12 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.38, ease: EASE } },
-};
-
-/** Grid escalonado: grupos surgem com 50–80 ms de atraso entre si. */
+/** Grid escalonado: os itens surgem com 65 ms entre si quando o grupo aparece. */
 export function StaggerGroup({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useReveal<HTMLUListElement>(0.1);
   return (
-    <motion.ul
-      data-reveal=""
-      className={className}
-      variants={group}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.1 }}
-    >
+    <ul ref={ref} data-stagger="" className={className}>
       {children}
-    </motion.ul>
+    </ul>
   );
 }
 
-export function StaggerItem({ children, className }: { children: ReactNode; className?: string }) {
+export function StaggerItem({
+  children,
+  className,
+  index,
+}: {
+  children: ReactNode;
+  className?: string;
+  index: number;
+}) {
   return (
-    <motion.li data-reveal="" className={className} variants={item}>
+    <li className={className} style={{ "--i": index } as React.CSSProperties}>
       {children}
-    </motion.li>
+    </li>
+  );
+}
+
+/** Revela de baixo para cima (clip-path), uma vez. Sem clip residual depois da animação. */
+export function ClipReveal({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useReveal<HTMLDivElement>(0.3);
+  return (
+    <div ref={ref} data-clip="" className={className}>
+      {children}
+    </div>
   );
 }

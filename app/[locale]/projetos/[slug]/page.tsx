@@ -62,14 +62,23 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: project.title,
     description: project.summary,
     alternates: {
-      canonical: `/${locale}/projetos/${slug}`,
+      canonical: `/${locale}/projetos/${slug}/`,
       languages: {
-        "pt-BR": `/pt/projetos/${slug}`,
-        en: `/en/projetos/${slug}`,
-        "x-default": `/pt/projetos/${slug}`,
+        "pt-BR": `/pt/projetos/${slug}/`,
+        en: `/en/projetos/${slug}/`,
+        "x-default": `/pt/projetos/${slug}/`,
       },
     },
-    openGraph: { title: project.title, description: project.summary, type: "article" },
+    openGraph: {
+      type: "article",
+      siteName: "Henrique Daniel da Rocha",
+      locale: locale === "pt" ? "pt_BR" : "en_US",
+      url: `/${locale}/projetos/${slug}/`,
+      title: project.title,
+      description: project.summary,
+      images: [{ url: `/og/${locale}.png`, width: 1200, height: 630, alt: project.title }],
+    },
+    twitter: { card: "summary_large_image", images: [`/og/${locale}.png`] },
   };
 }
 
@@ -98,14 +107,14 @@ export default async function CaseStudy({ params }: { params: Params }) {
         locale={locale}
         nav={t.nav}
         cv={cvHref(locale)}
-        altHref={`/${other}/projetos/${slug}`}
-        anchorBase={`/${locale}`}
+        altHref={`/${other}/projetos/${slug}/`}
+        anchorBase={`/${locale}/`}
       />
       <main id="conteudo">
         <article>
           <header className="border-b border-line pb-14 pt-12 md:pb-20 md:pt-16">
             <div className="container-page">
-              <Link href={`/${locale}#projetos`} className="link-quiet text-sm">
+              <Link href={`/${locale}/#projetos`} className="link-quiet text-sm">
                 <ArrowRight aria-hidden="true" className="size-4 rotate-180" strokeWidth={1.8} />
                 {t.caseStudy.back}
               </Link>
@@ -119,7 +128,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <ExternalLink href={project.repo} srHint={t.external} className="btn btn-secondary">
                   {t.caseStudy.repo}
-                  <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.8} />
+                  <ArrowUpRight aria-hidden="true" className="nudge-ur size-4" strokeWidth={1.8} />
                 </ExternalLink>
                 <ul className="flex flex-wrap gap-2">
                   {project.stack.map((s) => (
@@ -158,10 +167,10 @@ export default async function CaseStudy({ params }: { params: Params }) {
         </article>
 
         <aside className="border-t border-line py-14">
-          <div className="container-page">
+          <div className="container-page lg:grid lg:grid-cols-12 lg:gap-6">
             <Link
-              href={`/${locale}/projetos/${next.slug}`}
-              className="group flex flex-col gap-2 rounded-2xl border border-line bg-ink-800 p-6 transition-colors hover:border-line-hover md:flex-row md:items-center md:justify-between md:p-8"
+              href={`/${locale}/projetos/${next.slug}/`}
+              className="group flex flex-col gap-2 rounded-2xl border border-line bg-ink-800 p-6 transition-colors hover:border-line-hover md:flex-row md:items-center md:justify-between md:p-8 lg:col-span-9 lg:col-start-4"
             >
               <span>
                 <span className="block font-mono text-xs text-text-muted">{t.caseStudy.nextProject}</span>

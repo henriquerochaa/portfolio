@@ -103,7 +103,6 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 8px;
   }
   code {
     @apply font-mono text-[0.9em] text-text-soft;
@@ -119,6 +118,10 @@
   }
   .tag {
     @apply inline-flex items-center rounded-md border border-line bg-ink-850 px-2.5 py-1.5 font-mono text-xs text-text-soft;
+  }
+  /* tecnologia estudada: tag tracejada e apagada, distinguível sem depender só do marcador */
+  .tag-studied {
+    @apply border-dashed border-line-strong bg-transparent text-text-muted;
   }
   .btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-[22px] text-[15px] font-medium;
@@ -141,6 +144,12 @@
     @apply inline-flex min-h-11 items-center gap-1.5 text-[15px] text-text-muted;
     transition: color 180ms ease;
   }
+  /* setas acompanham o hover: ↗ sobe e vai à direita, ↓ desce */
+  .nudge-ur,
+  .nudge-down,
+  .nudge-right {
+    transition: transform 200ms var(--ease-out);
+  }
   @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover {
       @apply bg-brand-hover;
@@ -151,9 +160,18 @@
     .link-quiet:hover {
       @apply text-text;
     }
+    a:hover > .nudge-ur {
+      transform: translate(2px, -2px);
+    }
+    a:hover > .nudge-down {
+      transform: translateY(2px);
+    }
+    a:hover > .nudge-right {
+      transform: translateX(3px);
+    }
   }
 
-  /* Card de projeto: hover lift 4px + borda iluminada + indicador (200–250 ms) */
+  /* Card de projeto: hover lift 4px + borda iluminada + indicador (220 ms) */
   .project-card {
     transition:
       transform 220ms var(--ease-out),
@@ -176,31 +194,75 @@
       transform: translateX(0);
     }
   }
-  .project-card:focus-within {
+  /* foco por teclado: só quando o link do título (o card inteiro) está focado */
+  .project-card:has(h3 a:focus-visible) {
     border-color: var(--line-hover);
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
-  .project-card:focus-within .card-indicator {
+  .project-card:has(h3 a:focus-visible) .card-indicator {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
-/* Hero: staggered reveal (fade + 16px, 60 ms entre itens). CSS puro, roda antes da hidratação. */
+/* Hero: staggered reveal. O H1 (candidato a LCP) só desliza, sem começar invisível. */
 @keyframes hero-in {
   from {
     opacity: 0;
     transform: translateY(16px);
   }
 }
+@keyframes hero-rise {
+  from {
+    transform: translateY(12px);
+  }
+}
 .hero-in > * {
   animation: hero-in 600ms var(--ease-hero) both;
   animation-delay: calc(var(--i, 0) * 60ms);
 }
+.hero-in > h1 {
+  animation-name: hero-rise;
+}
 
-/* Traço do pipeline no hero: ciclo de 6 s, sinal percorre 5 etapas (cada etapa = 64 px) */
+/* Scroll reveal (substitui o Motion): o estado oculto só existe com JS (.js no <html>) */
+[data-reveal] {
+  transition:
+    opacity 480ms var(--ease-out) var(--d, 0s),
+    transform 480ms var(--ease-out) var(--d, 0s);
+}
+.js [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+[data-stagger] > li {
+  transition:
+    opacity 380ms var(--ease-out),
+    transform 380ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 65ms);
+}
+.js [data-stagger]:not([data-shown]) > li {
+  opacity: 0;
+  transform: translateY(12px);
+}
+/* o observador fica no wrapper; o recorte vai no filho (um alvo 100% recortado nunca "entra" na tela) */
+[data-clip] > * {
+  transition: clip-path 550ms var(--ease-out);
+}
+.js [data-clip]:not([data-shown]) > * {
+  clip-path: inset(0 0 100% 0);
+}
+[data-clip][data-shown] > * {
+  clip-path: none;
+}
+
+/* Traço do pipeline no hero: ciclo de 6 s, o ponto para em cada etapa enquanto ela acende.
+   Roda 3 vezes e pausa fora da tela (data-inview, igual ao diagrama). */
 .hero-trace {
   --cycle: 6s;
   --step: 64px;
+  --start: 1.1s;
   animation: hero-in 700ms var(--ease-hero) 420ms both;
 }
 .trace-line {
@@ -211,6 +273,17 @@
   width: 1px;
   background: var(--line-strong);
 }
+.trace-dot,
+.trace-stage,
+.trace-node {
+  animation-iteration-count: 3;
+  animation-play-state: paused;
+}
+[data-inview="true"] .trace-dot,
+[data-inview="true"] .trace-stage,
+[data-inview="true"] .trace-node {
+  animation-play-state: running;
+}
 .trace-dot {
   position: absolute;
   left: 3px;
@@ -220,21 +293,40 @@
   border-radius: 9999px;
   background: var(--accent-hover);
   box-shadow: 0 0 10px 2px color-mix(in oklab, var(--accent) 55%, transparent);
-  animation: trace-move var(--cycle) cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  opacity: 0;
+  animation-name: trace-move;
+  animation-duration: var(--cycle);
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-delay: var(--start);
 }
 @keyframes trace-move {
   0% {
     transform: translateY(0);
     opacity: 0;
   }
+  3%,
   6% {
+    transform: translateY(0);
     opacity: 1;
   }
-  72% {
+  16.5%,
+  22.5% {
+    transform: translateY(var(--step));
+  }
+  33%,
+  39% {
+    transform: translateY(calc(var(--step) * 2));
+  }
+  49.5%,
+  55.5% {
+    transform: translateY(calc(var(--step) * 3));
+  }
+  66%,
+  78% {
     transform: translateY(calc(var(--step) * 4));
     opacity: 1;
   }
-  84%,
+  86%,
   100% {
     transform: translateY(calc(var(--step) * 4));
     opacity: 0;
@@ -244,8 +336,10 @@
   position: relative;
   min-height: 44px;
   color: var(--text-muted);
-  animation: trace-glow var(--cycle) ease infinite;
-  animation-delay: calc(var(--s) * var(--cycle) * 0.165);
+  animation-name: trace-glow;
+  animation-duration: var(--cycle);
+  animation-timing-function: ease;
+  animation-delay: calc(var(--start) + var(--s) * var(--cycle) * 0.165);
 }
 .trace-node {
   position: absolute;
@@ -256,7 +350,9 @@
   border-radius: 9999px;
   border: 1px solid var(--line-strong);
   background: var(--ink-950);
-  animation: trace-node var(--cycle) ease infinite;
+  animation-name: trace-node;
+  animation-duration: var(--cycle);
+  animation-timing-function: ease;
   animation-delay: inherit;
 }
 @keyframes trace-glow {
@@ -264,8 +360,8 @@
   100% {
     color: var(--text-muted);
   }
-  4%,
-  18% {
+  1%,
+  14% {
     color: var(--text);
   }
 }
@@ -274,19 +370,13 @@
   100% {
     border-color: var(--line-strong);
   }
-  4%,
-  18% {
+  1%,
+  14% {
     border-color: var(--accent);
   }
 }
 
-/* Card inteiro clicável: anel de foco quando o link do título recebe foco por teclado */
-.project-card:has(a:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* Fluxo animado do diagrama: sinal percorre as conexões; pausa fora da tela */
+/* Fluxo animado do diagrama: o pulso se propaga etapa a etapa; pausa fora da tela */
 @keyframes flow-dash {
   to {
     stroke-dashoffset: -64;
@@ -300,30 +390,87 @@
 [data-inview="true"] .flow-signal {
   animation-play-state: running;
 }
+/* troca do painel do diagrama: no mesmo frame do clique, entrada de 180 ms */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.panel-in {
+  animation: panel-in 180ms var(--ease-out);
+}
+
+/* Menu mobile em <dialog> nativo: foco preso, Esc e inert vêm do navegador */
+.mobile-menu {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--ink-950);
+  color: var(--text);
+}
+.mobile-menu[open] {
+  animation: menu-in 200ms var(--ease-out);
+}
+.mobile-menu::backdrop {
+  background: transparent;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .flow-signal {
+  .flow-signal,
+  .trace-dot {
     display: none;
   }
   .hero-in > *,
   .hero-trace,
   .trace-stage,
-  .trace-node {
+  .trace-node,
+  .panel-in {
     animation: none;
   }
-  .trace-dot {
-    display: none;
+  .mobile-menu[open] {
+    animation-name: fade-only;
   }
   .trace-stage {
     color: var(--text-soft);
   }
+  /* menos movimento, não zero: mantém só a opacidade */
+  .js [data-reveal]:not([data-shown]),
+  .js [data-stagger]:not([data-shown]) > li {
+    transform: none;
+  }
+  .js [data-clip]:not([data-shown]) > * {
+    clip-path: none;
+    opacity: 0;
+  }
+  [data-clip] > * {
+    transition: opacity 300ms ease;
+  }
   .project-card,
   .project-card .card-indicator,
-  .btn {
+  .btn,
+  .nudge-ur,
+  .nudge-down,
+  .nudge-right {
     transition: none !important;
     transform: none !important;
+  }
+}
+@keyframes fade-only {
+  from {
+    opacity: 0;
   }
 }

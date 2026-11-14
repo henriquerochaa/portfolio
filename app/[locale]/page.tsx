@@ -8,8 +8,8 @@ import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { getDictionary } from "@/content";
-import { type Locale } from "@/lib/i18n";
-import { cvHref } from "@/lib/site";
+import { type Locale, siteUrl } from "@/lib/i18n";
+import { cvHref, links } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -21,10 +21,19 @@ export async function generateMetadata({
   return {
     title: { absolute: t.meta.title },
     alternates: {
-      canonical: `/${locale}`,
-      languages: { "pt-BR": "/pt", en: "/en", "x-default": "/pt" },
+      canonical: `/${locale}/`,
+      languages: { "pt-BR": "/pt/", en: "/en/", "x-default": "/pt/" },
     },
-    openGraph: { title: t.meta.title, description: t.meta.description, url: `/${locale}` },
+    openGraph: {
+      type: "website",
+      siteName: "Henrique Daniel da Rocha",
+      locale: locale === "pt" ? "pt_BR" : "en_US",
+      title: t.meta.title,
+      description: t.meta.description,
+      url: `/${locale}/`,
+      images: [{ url: `/og/${locale}.png`, width: 1200, height: 630, alt: t.meta.title }],
+    },
+    twitter: { card: "summary_large_image", images: [`/og/${locale}.png`] },
   };
 }
 
@@ -34,9 +43,27 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
   const cv = cvHref(locale);
   const other = locale === "pt" ? "en" : "pt";
 
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Henrique Daniel da Rocha",
+    jobTitle: t.hero.role,
+    url: `${siteUrl}/${locale}/`,
+    image: `${siteUrl}/foto-perfil.webp`,
+    email: `mailto:${links.email}`,
+    address: { "@type": "PostalAddress", addressLocality: "Curitiba", addressRegion: "PR", addressCountry: "BR" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "UniBrasil" },
+    sameAs: [links.github, links.linkedin],
+    knowsAbout: ["Python", "SQL", "dbt", "Apache Airflow", "DuckDB", "PostgreSQL", "Data Engineering"],
+  };
+
   return (
     <>
-      <Header locale={locale} nav={t.nav} cv={cv} altHref={`/${other}`} anchorBase="" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
+      />
+      <Header locale={locale} nav={t.nav} cv={cv} altHref={`/${other}/`} anchorBase="" />
       <main id="conteudo">
         <Hero
           t={t.hero}
@@ -45,7 +72,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
           external={t.external}
         />
         <Projects t={t.projects} locale={locale} external={t.external} />
-        <Skills t={t.skills} />
+        <Skills t={t.skills} learning={t.education.learning} />
         <Education t={t.education} external={t.external} />
         <About t={t.about} />
         <Contact t={t.contact} cv={cv} external={t.external} />

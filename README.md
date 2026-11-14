@@ -2,7 +2,7 @@
 
 Site pessoal com foco em Engenharia de Dados. Estático, em português e inglês (`/pt` e `/en`).
 
-**Stack:** Next.js 15 (App Router, `output: "export"`) · TypeScript · Tailwind CSS 4 · shadcn/ui · Motion · Lucide · MDX · Vercel.
+**Stack:** Next.js 15 (App Router, `output: "export"`) · TypeScript · Tailwind CSS 4 · Lucide · MDX · Vercel. Animações em CSS + IntersectionObserver (sem biblioteca), menu mobile em `<dialog>` nativo.
 
 ## Rodar localmente
 
@@ -22,6 +22,7 @@ npm run lint
 | Diagramas de arquitetura (nós, ligações, responsabilidades) | `content/diagrams/index.ts` |
 | Leituras técnicas (bloco oculto enquanto a lista estiver vazia) | `education.readings.items` em `content/*.ts` |
 | Tema (cores, fontes, animações) | `app/globals.css` |
+| Imagem de compartilhamento (LinkedIn/WhatsApp) | `public/og/pt.png` e `public/og/en.png` |
 
 ## Currículo
 

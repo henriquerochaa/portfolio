@@ -6,15 +6,16 @@ export const en: Dictionary = {
   meta: {
     title: "Henrique Daniel da Rocha | Data Engineering",
     description:
-      "Portfolio of Henrique Daniel da Rocha: data pipelines built with Python, SQL, dbt, DuckDB and Airflow, grounded in software engineering practice.",
+      "Henrique Daniel da Rocha, Software Engineering graduate seeking a first data engineering role. Two tested pipelines built with Python, SQL, dbt and Airflow.",
   },
   skipLink: "Skip to content",
   nav: {
-    home: "Henrique Daniel da Rocha, home",
+    label: "Main",
+    homeSuffix: "home",
     projects: "Projects",
     about: "About",
     contact: "Contact",
-    cv: "Résumé PDF",
+    cv: "Resume (PDF)",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     menuTitle: "Menu",
@@ -23,14 +24,16 @@ export const en: Dictionary = {
   },
   hero: {
     name: "Henrique Daniel da Rocha",
+    role: "Junior Data Engineer",
     eyebrow: "Data Engineering · Software Engineering",
-    title: "Turning data into reliable systems.",
-    lead: "I build data pipelines and processing solutions with Python, SQL and cloud technologies, using software engineering fundamentals to make them reliable and maintainable.",
-    ctaProjects: "Explore projects",
-    ctaCv: "Résumé PDF",
+    title: "Data pipelines that only publish what passes the checks.",
+    lead: "Software Engineering student graduating in 2026, looking for my first data engineering role. I build batch and incremental pipelines with Python, SQL, dbt and Airflow, backed by data contracts and automated tests.",
+    logistics: "Curitiba, Brazil · on-site, hybrid or remote",
+    ctaProjects: "See the projects",
+    ctaCv: "Resume (PDF)",
     ctaContact: "Contact",
-    stackLabel: "Core technologies",
-    stack: ["Python", "SQL", "AWS", "dbt", "Airflow"],
+    stackLabel: "Technologies used in the projects",
+    stack: ["Python", "SQL", "dbt", "Airflow", "DuckDB", "PostgreSQL"],
     credential: {
       label: "Professional certificate",
       title: "DeepLearning.AI Data Engineering · AWS",
@@ -49,20 +52,24 @@ export const en: Dictionary = {
   },
   projects: {
     eyebrow: "Projects",
-    title: "Selected projects",
+    title: "Two pipelines, documented end to end",
     lead: "Personal, open-source projects. Each one documents its architecture, decisions, tests and known limitations.",
     caseStudy: "Read the case study",
     repo: "Repository",
     items: [
       {
         slug: "olist",
-        kicker: "Batch pipeline · dbt · Airflow · PostgreSQL",
+        kicker: "Batch · Olist public data",
         title: "Olist Delivery Review Pipeline",
         summary:
-          "Takes public order, delivery and review data from raw CSV to analytical tables published in Postgres, to measure how delivery timing relates to customer review scores.",
+          "Takes public order and review data from raw CSV to analytical tables published in Postgres, to measure how delivery timing relates to customer review scores.",
+        metric: {
+          value: "2.27 vs 4.29",
+          caption: "average score of late orders versus orders delivered early (99,441 orders; descriptive, not causal)",
+        },
         facts: [
-          { label: "Result", text: "Late orders average 2.27 stars, versus 4.29 for orders delivered early (99,441 orders; descriptive, not causal)." },
-          { label: "Quality", text: "YAML contracts for all 8 sources, 54 pytest tests and a dbt build with 29 passing checks." },
+          { label: "Quality", text: "YAML contracts for all 8 sources, 54 pytest tests and a dbt build with 29 passing items (models, data tests and unit tests)." },
+          { label: "Scope", text: "All 8 sources go through contracts in Bronze; the analysis uses orders and reviews." },
           { label: "Limitations", text: "Manual runs with no CI; each CSV is loaded fully into memory; publication is a full refresh." },
         ],
         stack: ["Python", "Pandas", "dbt", "DuckDB", "Airflow", "PostgreSQL"],
@@ -70,14 +77,18 @@ export const en: Dictionary = {
       },
       {
         slug: "bcb",
-        kicker: "Incremental ingestion · API · validation",
+        kicker: "Incremental · Central Bank API",
         title: "BCB Indicators Pipeline",
         summary:
-          "Incrementally ingests three Central Bank of Brazil series (USD PTAX, Selic target and IPCA), re-reading a recent window to capture revisions and publishing only what passes its checks.",
+          "Incrementally ingests three Central Bank of Brazil series (USD PTAX, Selic target and IPCA), re-reading a recent window on every run and publishing only what passes its checks.",
+        metric: {
+          value: "18,613 rows",
+          caption: "in the initial load, zero rejected, and 389 months of indicators in the Gold layer",
+        },
         facts: [
-          { label: "Result", text: "Initial load of 18,613 rows, zero rejected, and 389 months of indicators in the Gold layer." },
-          { label: "Revisions", text: "The numbers must reconcile: Bronze 18,669 = Silver 18,613 + 56 rows superseded by revisions." },
-          { label: "Limitations", text: "No retry on 5xx responses; revisions older than the window need a full reload; no concurrent runs." },
+          { label: "Reconciliation", text: "The numbers have to add up: Bronze 18,669 = Silver 18,613 + 0 rejected + 56 rows re-read from the window." },
+          { label: "Ingestion", text: "Watermark with a 30-day re-read (90 for IPCA); only the 404 \"Value(s) not found\" means no new data." },
+          { label: "Limitations", text: "No retry on 5xx responses; corrections older than the window need a full reload; no concurrent runs." },
         ],
         stack: ["Python", "httpx", "DuckDB", "Parquet", "SQL", "GitHub Actions"],
         repo: "https://github.com/henriquerochaa/indicadores-bcb-pipeline",
@@ -86,11 +97,11 @@ export const en: Dictionary = {
   },
   skills: {
     eyebrow: "Skills",
-    title: "Technical skills",
-    lead: "Grouped by responsibility within a pipeline. The marker shows where each technology was applied in a project and what comes from study.",
-    legendApplied: "Applied in a project",
+    title: "What I've used in projects, and what I've studied",
+    lead: "Grouped by where they sit in a pipeline. The marker separates what I've used in a project from what I know from courses and labs.",
+    legendApplied: "Used in a project",
     legendStudied: "Studied in courses and labs",
-    statusApplied: "applied",
+    statusApplied: "used in a project",
     statusStudied: "studied",
     groups: [
       {
@@ -105,19 +116,22 @@ export const en: Dictionary = {
         domain: "Ingestion and processing",
         items: [
           { name: "REST APIs", status: "applied" },
+          { name: "Incremental ingestion", status: "applied" },
           { name: "Pandas", status: "applied" },
           { name: "DuckDB", status: "applied" },
         ],
-        context: "Central Bank SGS API; Olist CSVs validated against contracts.",
+        context: "Central Bank SGS API with a watermark; Olist CSVs validated against contracts.",
       },
       {
-        domain: "Transformation and modeling",
+        domain: "Transformation and quality",
         items: [
           { name: "dbt", status: "applied" },
-          { name: "Dimensional modeling", status: "applied" },
           { name: "ETL / ELT", status: "applied" },
+          { name: "Data tests", status: "applied" },
+          { name: "Grain-based modeling (fact + mart)", status: "applied" },
+          { name: "Dimensional modeling", status: "studied" },
         ],
-        context: "Silver and Gold layers in dbt, with an explicit grain per table.",
+        context: "Silver and Gold layers in dbt, with explicit grain and reconciliation between layers.",
       },
       {
         domain: "Orchestration",
@@ -135,15 +149,20 @@ export const en: Dictionary = {
       },
       {
         domain: "Cloud",
-        items: [{ name: "AWS", status: "studied" }],
-        context: "S3, IAM, VPC, RDS, Glue, Athena and Lambda in courses and labs.",
+        items: [
+          { name: "AWS", status: "studied" },
+          { name: "Glue", status: "studied" },
+          { name: "Athena", status: "studied" },
+          { name: "Lambda", status: "studied" },
+        ],
+        context: "Also IAM, VPC and RDS, in the certificate's courses and labs.",
       },
       {
         domain: "Software engineering",
         items: [
           { name: "Git", status: "applied" },
           { name: "Automated testing", status: "applied" },
-          { name: "GitHub Actions", status: "applied" },
+          { name: "CI with GitHub Actions", status: "applied" },
           { name: "Django", status: "studied" },
           { name: "Django REST Framework", status: "studied" },
         ],
@@ -153,10 +172,10 @@ export const en: Dictionary = {
   },
   education: {
     eyebrow: "Education",
-    title: "Education and certifications",
+    title: "Degree, certificate and teaching",
     degree: {
       label: "Degree",
-      title: "Software Engineering",
+      title: "B.Sc. in Software Engineering",
       detail: "UniBrasil · graduating in 2026",
     },
     certificate: {
@@ -178,10 +197,10 @@ export const en: Dictionary = {
     },
     experience: {
       label: "Experience",
-      title: "Programming Teacher",
-      org: "Systems Development vocational program · SEED-PR (Paraná State Department of Education)",
+      title: "Programming Instructor",
+      org: "Technical program in Systems Development · SEED-PR (Paraná State Department of Education)",
       period: "2025 – present",
-      detail: "Teaching Python and Django, reviewing code with students, debugging and development best practices.",
+      detail: "I teach Python and Django, review code with students, run live debugging in class and explain technical decisions to beginners.",
     },
     learning: {
       label: "Currently learning",
@@ -191,23 +210,27 @@ export const en: Dictionary = {
   },
   about: {
     eyebrow: "About",
-    title: "Software engineering as the base, data as the focus.",
+    title: "From software engineering to data.",
     paragraphs: [
-      "I graduate in Software Engineering from UniBrasil in 2026. Along the way my interest narrowed to data engineering: how data arrives, how it is transformed, and what it takes for it to be reliable enough to support decisions.",
-      "Since 2025 I have taught programming in a vocational Systems Development program in Paraná's public school system. Explaining code to other people sharpened the standard I bring to my own projects: prefer what is readable, tested and easy to justify.",
-      "I learn by building. In my pipelines I start from the data's grain and contracts, validate before publishing, and keep the architecture proportional to the problem. Each project records what was built, its trade-offs and its known limitations.",
-      "I am looking for my first role in data engineering, or a software role that works closely with data.",
+      "I'm finishing my Software Engineering degree at UniBrasil in 2026. Over the course of the program I kept drifting toward data: where it comes from, and what has to happen before a number in a table can be trusted.",
+      "Since 2025 I've been teaching programming in a technical Systems Development program in Paraná's state school system. Reviewing code with my students changed how I write my own: if a decision is hard to explain, I go back and rework it.",
+      "The two pipelines on this site are where I put that into practice. I start by defining the grain and the contract for each source, and nothing gets published until it passes the checks. I don't add tools the data volume doesn't call for, and I write down what each project doesn't do yet, because that says as much about it as what works.",
     ],
+    goal: "I'm looking for my first data engineering role, or a software role that works closely with data.",
     photoAlt: "Portrait of Henrique Daniel da Rocha in a black shirt, in an office with a bookshelf and monitor behind him.",
   },
   contact: {
     eyebrow: "Contact",
-    title: "Let's talk.",
-    lead: "I'm open to junior data engineering opportunities and to software roles that work with data.",
+    title: "Get in touch",
+    lead: "If you're hiring for a junior data role or want to talk through one of the projects, email me or send me a message on LinkedIn.",
     email: "Send an email",
     linkedin: "LinkedIn",
     github: "GitHub",
-    cv: "Résumé PDF",
+    cv: "Resume (PDF)",
+    copy: "Copy email",
+    copied: "Email copied",
+    channels: { email: "Email", linkedin: "LinkedIn", github: "GitHub", location: "Location" },
+    location: "Curitiba, Brazil · on-site, hybrid or remote",
   },
   footer: { tagline: "Data Engineering · Software Engineering" },
   caseStudy: {
@@ -216,8 +239,13 @@ export const en: Dictionary = {
     sections: "On this page",
     diagramTitle: "Pipeline architecture",
     diagramHint: "Select a stage to see what it is responsible for.",
-    diagramOrchestration: "orchestrates",
     nextProject: "Next project",
+    code: "Code",
+  },
+  notFound: {
+    title: "Page not found",
+    text: "The address may have changed. Head back home to see the projects.",
+    home: "Go to the home page",
   },
   external: "(opens in a new tab)",
 };

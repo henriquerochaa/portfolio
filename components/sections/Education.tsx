@@ -1,98 +1,30 @@
-import Image from "next/image";
-import { ClipReveal } from "@/components/ClipReveal";
 import { ArrowUpRight, ExternalLink } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
 import type { Dictionary } from "@/content/types";
-import certificado from "@/public/certificado-data-engineering.webp";
 import { SectionHeading } from "./SectionHeading";
 
 export function Education({ t, external }: { t: Dictionary["education"]; external: string }) {
   const c = t.certificate;
   return (
-    <section id="formacao" aria-labelledby="h-form" className="border-t border-line py-20 md:py-28">
+    <section id="formacao" aria-labelledby="h-form" className="border-t border-line py-20 md:py-24">
       <div className="container-page">
         <Reveal>
           <SectionHeading id="h-form" eyebrow={t.eyebrow} title={t.title} />
         </Reveal>
 
-        {/* Certificado profissional em destaque: imagem do certificado + verificação */}
-        <Reveal className="mt-12">
-          <article className="grid overflow-hidden rounded-2xl border border-line-hover bg-ink-800 lg:grid-cols-12">
-            <div className="flex flex-col p-6 md:p-10 lg:col-span-6">
-              <p className="font-mono text-xs text-brand">{c.label}</p>
-              <h3 className="mt-4 text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] md:text-[36px]">
-                {c.title}
-              </h3>
-              <p className="mt-3 text-[15px] text-text-muted">
-                {c.issuer} · {c.date}
-              </p>
-              <div className="mt-7">
-                <ExternalLink href={c.verifyUrl} srHint={external} className="btn btn-primary">
-                  {c.verifyCta}
-                  <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.8} />
-                </ExternalLink>
-              </div>
-
-              <p className="mt-10 font-mono text-xs text-text-muted">{c.coursesLabel}</p>
-              <ol className="mt-3 divide-y divide-line border-t border-line">
-                {c.courses.map((course, i) => (
-                  <li
-                    key={course.verifyUrl}
-                    className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-                  >
-                    <span className="flex gap-3 text-[15px] text-text-soft">
-                      <span className="font-mono text-xs leading-6 text-text-muted">{i + 1}</span>
-                      <span>
-                        {course.title}
-                        <span className="ml-2 text-sm text-text-muted">{course.date}</span>
-                      </span>
-                    </span>
-                    <ExternalLink
-                      href={course.verifyUrl}
-                      srHint={`${course.title} ${external}`}
-                      className="link-quiet shrink-0 pl-7 text-sm sm:pl-0"
-                    >
-                      {c.verify}
-                      <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
-                    </ExternalLink>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="flex items-center border-t border-line bg-ink-900 p-6 md:p-10 lg:col-span-6 lg:border-l lg:border-t-0">
-              <ClipReveal className="w-full">
-              <a
-                href={c.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full overflow-hidden rounded-lg border border-line transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <Image
-                  src={certificado}
-                  alt={c.imageAlt}
-                  sizes="(min-width: 1024px) 520px, 100vw"
-                  className="h-auto w-full"
-                />
-                <span className="sr-only"> {external}</span>
-              </a>
-              </ClipReveal>
-            </div>
-          </article>
-        </Reveal>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        {/* Graduação e experiência primeiro, com o mesmo peso */}
+        <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2">
           <Reveal>
-            <article className="h-full rounded-2xl border border-line bg-ink-800 p-6">
+            <article className="h-full rounded-2xl border border-line bg-ink-800 p-6 md:p-8">
               <p className="font-mono text-xs text-brand">{t.degree.label}</p>
-              <h3 className="mt-3 text-lg font-semibold">{t.degree.title}</h3>
+              <h3 className="mt-3 text-xl font-semibold">{t.degree.title}</h3>
               <p className="mt-1 text-sm text-text-muted">{t.degree.detail}</p>
             </article>
           </Reveal>
           <Reveal delay={0.06}>
-            <article className="h-full rounded-2xl border border-line bg-ink-800 p-6">
+            <article className="h-full rounded-2xl border border-line bg-ink-800 p-6 md:p-8">
               <p className="font-mono text-xs text-brand">{t.experience.label}</p>
-              <h3 className="mt-3 text-lg font-semibold">{t.experience.title}</h3>
+              <h3 className="mt-3 text-xl font-semibold">{t.experience.title}</h3>
               <p className="mt-1 text-sm leading-[1.55] text-text-muted">
                 {t.experience.org} · {t.experience.period}
               </p>
@@ -101,14 +33,64 @@ export function Education({ t, external }: { t: Dictionary["education"]; externa
           </Reveal>
         </div>
 
-        <Reveal className="mt-8">
-          <p className="text-sm leading-[1.6] text-text-muted">
-            <span className="font-mono text-xs text-brand">{t.learning.label}</span>
-            <span className="mx-2" aria-hidden="true">
-              /
-            </span>
-            {t.learning.text}
-          </p>
+        {/* Certificado profissional: texto + imagem do certificado + verificação */}
+        <Reveal className="mt-6">
+          <article className="grid overflow-hidden rounded-2xl border border-line bg-ink-800 lg:grid-cols-12">
+            <div className="flex flex-col p-6 md:p-8 lg:col-span-7">
+              <p className="font-mono text-xs text-brand">{c.label}</p>
+              <h3 className="mt-3 text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[28px]">
+                {c.title}
+              </h3>
+              <p className="mt-2 text-[15px] text-text-muted">
+                {c.issuer} · {c.date}
+              </p>
+              <div className="mt-6">
+                <ExternalLink href={c.verifyUrl} srHint={external} className="btn btn-primary">
+                  {c.verifyCta}
+                  <ArrowUpRight aria-hidden="true" className="nudge-ur size-4" strokeWidth={1.8} />
+                </ExternalLink>
+              </div>
+
+              <p className="mt-9 font-mono text-xs text-text-muted">{c.coursesLabel}</p>
+              <ol className="mt-3 divide-y divide-line border-t border-line">
+                {c.courses.map((course, idx) => (
+                  <li key={course.verifyUrl} className="flex items-start justify-between gap-4 py-2.5">
+                    <span className="flex gap-3 text-[15px] text-text-soft">
+                      <span className="font-mono text-xs leading-6 text-text-muted">{idx + 1}</span>
+                      <span>
+                        {course.title}
+                        <span className="block text-sm text-text-muted">{course.date}</span>
+                      </span>
+                    </span>
+                    <ExternalLink
+                      href={course.verifyUrl}
+                      srHint={`${course.title} ${external}`}
+                      className="link-quiet shrink-0 text-sm"
+                    >
+                      {c.verify}
+                      <ArrowUpRight aria-hidden="true" className="nudge-ur size-3.5" strokeWidth={1.8} />
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="flex items-center border-t border-line bg-ink-900 p-6 md:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+              {/* imagem ilustrativa; a verificação já é o botão acima (sem link duplicado no Tab) */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/certificado-data-engineering.webp"
+                srcSet="/certificado-data-engineering-640.webp 640w, /certificado-data-engineering.webp 1210w"
+                sizes="(min-width: 1024px) 420px, 90vw"
+                width={1210}
+                height={935}
+                loading="lazy"
+                decoding="async"
+                alt={c.imageAlt}
+                className="h-auto w-full rounded-lg border border-line opacity-90"
+              />
+            </div>
+          </article>
         </Reveal>
 
         {t.readings.items.length > 0 ? (

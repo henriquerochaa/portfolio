@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { MotionProvider } from "@/components/Reveal";
 import { getDictionary } from "@/content";
 import { htmlLang, isLocale, locales, siteUrl } from "@/lib/i18n";
 import { inter, jetbrains } from "@/lib/fonts";
@@ -30,14 +29,11 @@ export async function generateMetadata({
     title: { default: t.meta.title, template: `%s | Henrique Daniel da Rocha` },
     description: t.meta.description,
     authors: [{ name: "Henrique Daniel da Rocha", url: "https://github.com/henriquerochaa" }],
-    openGraph: {
-      type: "website",
-      siteName: "Henrique Daniel da Rocha",
-      locale: locale === "pt" ? "pt_BR" : "en_US",
-    },
-    twitter: { card: "summary_large_image" },
   };
 }
+
+// Marca o <html> com .js antes do primeiro paint: só então o estado oculto do reveal vale.
+const jsFlag = "document.documentElement.classList.add('js')";
 
 export default async function LocaleLayout({
   children,
@@ -52,17 +48,17 @@ export default async function LocaleLayout({
 
   return (
     <html lang={htmlLang[locale]} className={`${inter.variable} ${jetbrains.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
+      </head>
       <body>
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
         <a
           href="#conteudo"
           className="sr-only z-50 rounded-lg bg-brand px-4 py-3 font-medium text-ink-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           {t.skipLink}
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        {children}
       </body>
     </html>
   );

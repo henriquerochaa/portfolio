@@ -1,10 +1,10 @@
 ## Problema
 
-Como a entrega se relaciona com a nota que o cliente dá ao pedido? A pergunta é simples, mas a resposta depende de juntar oito fontes públicas da Olist com grãos diferentes, sem duplicar métricas e sem descartar em silêncio os pedidos que não se encaixam.
+Como a entrega se relaciona com a nota que o cliente dá ao pedido? A pergunta é simples, mas a resposta depende de juntar pedidos e avaliações, que têm grãos diferentes, sem duplicar métricas e sem descartar em silêncio os pedidos que não se encaixam.
 
 ## Solução
 
-Um pipeline batch que roda localmente e leva os CSVs originais até tabelas analíticas publicadas no Postgres. Cada etapa é protegida por contratos de dados ou por testes automatizados, e uma falha em qualquer uma delas interrompe o fluxo antes que dados ruins cheguem ao consumo.
+Um pipeline batch que roda localmente e leva os CSVs originais até tabelas analíticas publicadas no Postgres. As 8 fontes do dataset passam por contrato na Bronze; a análise usa pedidos e avaliações. Cada etapa é protegida por contratos de dados ou por testes automatizados, e uma falha em qualquer uma delas interrompe o fluxo antes que dados ruins cheguem ao consumo.
 
 ## Arquitetura
 
@@ -18,6 +18,33 @@ Um pipeline batch que roda localmente e leva os CSVs originais até tabelas anal
 - **Reexecução segura.** Repetir o mesmo `batch_id` substitui os artefatos do lote, sem duplicatas.
 - **Publicação que se recusa.** `publish_gold` confere o `run_results.json` do dbt e recusa um build parcial ou reprovado, uma Gold de outro lote e uma Gold mais antiga que a última publicada. A carga é uma única transação com contagens reconciliadas.
 - **Privilégio mínimo.** A publicação usa uma role criada por SQL com acesso só ao schema `gold`, e os erros do driver nunca são impressos, para não vazar credenciais.
+
+O trecho central da Gold mostra as duas decisões de grão e de classificação: avaliações agregadas antes do join e um `case` sem `else`, para que um pedido sem data estimada nunca caia em "no dia" por acidente.
+
+```sql
+with reviews_by_order as (
+    select order_id, avg(review_score) as average_review_score, count(*) as review_count
+    from {{ ref('stg_order_reviews') }}
+    group by order_id
+)
+-- ...
+case
+    when delivered_to_customer_at is null and order_status = 'delivered'
+        then 'delivered_missing_timestamp'
+    when delivered_to_customer_at is null then 'not_delivered'
+    when cast(delivered_to_customer_at as date) > cast(estimated_delivery_at as date) then 'late'
+    when cast(delivered_to_customer_at as date) < cast(estimated_delivery_at as date) then 'early'
+    when cast(delivered_to_customer_at as date) = cast(estimated_delivery_at as date) then 'on_time'
+end as delivery_bucket  -- sem else: NULL quebra o teste not_null e bloqueia o build
+```
+
+### Onde ver no código
+
+- [Modelo Gold `fct_delivery_reviews.sql`](https://github.com/henriquerochaa/olist-delivery-review-pipeline/blob/main/dbt_pipeline_qualidade/models/marts/fct_delivery_reviews.sql)
+- [Testes unitários do dbt](https://github.com/henriquerochaa/olist-delivery-review-pipeline/blob/main/dbt_pipeline_qualidade/models/unit_tests.yml)
+- [Publicação com as travas (`publish.py`)](https://github.com/henriquerochaa/olist-delivery-review-pipeline/blob/main/src/projeto1_pipeline_qualidade_dados/publish.py)
+- [DAG do Airflow](https://github.com/henriquerochaa/olist-delivery-review-pipeline/blob/main/airflow/dags/olist_delivery_review_pipeline.py)
+- [Contratos YAML](https://github.com/henriquerochaa/olist-delivery-review-pipeline/tree/main/contracts)
 
 Stack: Python, Pandas, dbt, DuckDB, Apache Airflow, PostgreSQL (Neon), pytest, Ruff e ty, com dependências travadas pelo uv.
 
@@ -37,7 +64,9 @@ Stack: Python, Pandas, dbt, DuckDB, Apache Airflow, PostgreSQL (Neon), pytest, R
 | No dia | 1.292 | 1.280 | 4,04 |
 | Atrasada | 6.535 | 6.382 | 2,27 |
 | Não entregue | 2.957 | 2.835 | 1,75 |
+| Entregue sem data real | 8 | 8 | 4,50 |
+| **Total** | **99.441** | **98.673** | |
 
-Os pedidos atrasados têm nota média de 2,27, contra 4,29 nos entregues antes do prazo. É um snapshot histórico: os números descrevem, não provam causalidade.
+Os pedidos atrasados têm nota média de 2,27, contra 4,29 nos entregues antes do prazo. É um snapshot histórico: os números descrevem, não provam causalidade. Os 768 pedidos sem avaliação entram nas contagens e só ficam de fora da média.
 
-Verificação de 07/11/2026: 54 testes pytest aprovados; Ruff e ty sem erros; Bronze com 8 fontes e 550.759 linhas; `dbt build` com 29 itens aprovados e nenhum aviso; DAG completa no Airflow publicando 99.441 linhas na fato e 5 no resumo.
+Verificação de 07/11/2026: 54 testes pytest aprovados; Ruff e ty sem erros; Bronze com 8 fontes e 550.759 linhas; `dbt build` com 29 itens aprovados (modelos, testes de dados e unitários) e nenhum aviso; DAG completa no Airflow publicando 99.441 linhas na fato e 5 no resumo. A carga no Neon levou de 5 a 9 segundos em três execuções.

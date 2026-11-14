@@ -2,8 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -14,23 +13,23 @@ interface Props {
   cv: string | null;
   /** caminho equivalente no outro idioma */
   altHref: string;
-  /** "" na home; `/${locale}` nas páginas internas, para as âncoras voltarem à home */
+  /** "" na home; `/${locale}/` nas páginas internas, para as âncoras voltarem à home */
   anchorBase: string;
 }
 
 const SECTIONS = ["projetos", "sobre", "contato"] as const;
 
 function Brand() {
-  return (
-    <span className="text-[20px] font-semibold tracking-[-0.02em] text-text">
-      HD<span className="font-normal text-text-muted">Engineering</span>
-    </span>
-  );
+  return <span className="text-[18px] font-semibold tracking-[-0.02em] text-text">Henrique Rocha</span>;
 }
 
 export function Header({ locale, nav, cv, altHref, anchorBase }: Props) {
   const [active, setActive] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const labels = { projetos: nav.projects, sobre: nav.about, contato: nav.contact };
+  const otherLang = locale === "pt" ? "en" : "pt-BR";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -38,7 +37,6 @@ export function Header({ locale, nav, cv, altHref, anchorBase }: Props) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const labels = { projetos: nav.projects, sobre: nav.about, contato: nav.contact };
 
   // scroll-spy: só na home, onde as seções existem
   useEffect(() => {
@@ -53,7 +51,6 @@ export function Header({ locale, nav, cv, altHref, anchorBase }: Props) {
           if (e.isIntersecting) visible.add(e.target.id);
           else visible.delete(e.target.id);
         }
-        // nenhuma seção na faixa central (ex.: hero, competências): nenhum item ativo
         setActive(SECTIONS.find((id) => visible.has(id)) ?? null);
       },
       { rootMargin: "-45% 0px -50% 0px" },
@@ -61,6 +58,29 @@ export function Header({ locale, nav, cv, altHref, anchorBase }: Props) {
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [anchorBase]);
+
+  // <dialog> nativo: showModal() prende o foco, Esc fecha e o resto da página fica inerte
+  // ao fechar por um link, não devolver o foco ao botão: focar interromperia a rolagem até a seção
+  const skipRestore = useRef(false);
+  const openMenu = () => dialogRef.current?.showModal();
+  const closeMenu = () => dialogRef.current?.close();
+  const closeForLink = () => {
+    skipRestore.current = true;
+    dialogRef.current?.close();
+  };
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    const onClose = () => {
+      if (skipRestore.current) {
+        skipRestore.current = false;
+        return;
+      }
+      triggerRef.current?.focus();
+    };
+    d.addEventListener("close", onClose);
+    return () => d.removeEventListener("close", onClose);
+  }, []);
 
   return (
     <header
@@ -70,11 +90,12 @@ export function Header({ locale, nav, cv, altHref, anchorBase }: Props) {
       )}
     >
       <div className="container-page flex h-16 items-center justify-between gap-6 md:h-[72px]">
-        <Link href={`/${locale}`} aria-label={nav.home} className="link-quiet">
+        <Link href={`/${locale}/`} className="link-quiet">
           <Brand />
+          <span className="sr-only">, {nav.homeSuffix}</span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
+        <nav aria-label={nav.label} className="hidden items-center gap-8 md:flex">
           {SECTIONS.map((id) => (
             <a
               key={id}
@@ -89,13 +110,12 @@ export function Header({ locale, nav, cv, altHref, anchorBase }: Props) {
               {labels[id]}
             </a>
           ))}
-          <Link
-            href={altHref}
-            hrefLang={locale === "pt" ? "en" : "pt-BR"}
-            aria-label={nav.switchLanguage}
-            className="link-quiet font-mono text-[13px]"
-          >
+          <Link href={altHref} hrefLang={otherLang} className="link-quiet font-mono text-[13px]">
             {nav.languageName}
+            <span className="sr-only" lang={otherLang}>
+              {" "}
+              – {nav.switchLanguage}
+            </span>
           </Link>
           {cv ? (
             <a href={cv} className="btn btn-secondary min-h-11 px-4 text-sm">
@@ -104,72 +124,55 @@ export function Header({ locale, nav, cv, altHref, anchorBase }: Props) {
           ) : null}
         </nav>
 
-        <Sheet>
-          <SheetTrigger
-            render={
-              <button
-                type="button"
-                aria-label={nav.openMenu}
-                className="-mr-2 inline-flex size-12 items-center justify-center rounded-lg text-text md:hidden"
-              />
-            }
-          >
-            <Menu aria-hidden="true" className="size-6" strokeWidth={1.6} />
-          </SheetTrigger>
-          <SheetContent
-            side="top"
-            showCloseButton={false}
-            className="gap-0 border-none bg-ink-950 p-0 data-[side=top]:h-dvh"
-          >
-            <div className="flex h-16 items-center justify-between border-b border-line pl-5 pr-3">
-              <SheetTitle className="sr-only">{nav.menuTitle}</SheetTitle>
-              <Brand />
-              <SheetClose
-                render={
-                  <button
-                    type="button"
-                    aria-label={nav.closeMenu}
-                    className="inline-flex size-12 items-center justify-center rounded-lg text-text"
-                  />
-                }
-              >
-                <X aria-hidden="true" className="size-6" strokeWidth={1.6} />
-              </SheetClose>
-            </div>
-            <nav aria-label="Principal" className="px-5 pt-4">
-              <ul>
-                {SECTIONS.map((id) => (
-                  <li key={id}>
-                    <SheetClose
-                      render={
-                        <a
-                          href={`${anchorBase}#${id}`}
-                          className="flex min-h-[60px] items-center border-b border-line text-2xl font-medium tracking-[-0.01em] text-text"
-                        />
-                      }
-                    >
-                      {labels[id]}
-                    </SheetClose>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="grid gap-3 px-5 pt-7">
-              {cv ? (
-                <a href={cv} className="btn btn-primary min-h-[52px]">
-                  {nav.cv}
-                </a>
-              ) : null}
-              <Link
-                href={altHref}
-                hrefLang={locale === "pt" ? "en" : "pt-BR"}
-                className="link-quiet text-base"
-              >
-                {nav.switchLanguage}
-              </Link>
-            </div>
-          </SheetContent>
-        </Sheet>
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-label={nav.openMenu}
+          aria-haspopup="dialog"
+          onClick={openMenu}
+          className="-mr-2 inline-flex size-12 items-center justify-center rounded-lg text-text md:hidden"
+        >
+          <Menu aria-hidden="true" className="size-6" strokeWidth={1.6} />
+        </button>
+
+        <dialog ref={dialogRef} aria-label={nav.menuTitle} className="mobile-menu md:hidden">
+          <div className="flex h-16 items-center justify-between border-b border-line pl-5 pr-3">
+            <Brand />
+            <button
+              type="button"
+              aria-label={nav.closeMenu}
+              onClick={closeMenu}
+              className="inline-flex size-12 items-center justify-center rounded-lg text-text"
+            >
+              <X aria-hidden="true" className="size-6" strokeWidth={1.6} />
+            </button>
+          </div>
+          <nav aria-label={nav.label} className="px-5 pt-4">
+            <ul>
+              {SECTIONS.map((id) => (
+                <li key={id}>
+                  <a
+                    href={`${anchorBase}#${id}`}
+                    onClick={closeForLink}
+                    className="flex min-h-[60px] items-center border-b border-line text-2xl font-medium tracking-[-0.01em] text-text"
+                  >
+                    {labels[id]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="grid gap-3 px-5 pt-7">
+            {cv ? (
+              <a href={cv} className="btn btn-primary min-h-[52px]">
+                {nav.cv}
+              </a>
+            ) : null}
+            <Link href={altHref} hrefLang={otherLang} lang={otherLang} className="link-quiet text-base">
+              {nav.switchLanguage}
+            </Link>
+          </div>
+        </dialog>
       </div>
     </header>
   );
