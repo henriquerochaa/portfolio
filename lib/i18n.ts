@@ -12,5 +12,5 @@ export const htmlLang: Record<Locale, string> = {
 };
 
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://henrique-rocha.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-pi-beige-95.vercel.app"
 ).replace(/\/$/, "");

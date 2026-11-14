@@ -30,7 +30,7 @@ Coloque `public/cv-pt.pdf` e `public/cv-en.pdf`. Os botões de currículo só ap
 
 ## Deploy
 
-Conecte o repositório na Vercel (framework detectado automaticamente). Defina `NEXT_PUBLIC_SITE_URL` com o domínio final para o sitemap e as URLs canônicas.
+Conecte o repositório na Vercel (framework detectado automaticamente). Endereço atual: https://portfolio-pi-beige-95.vercel.app (padrão em `lib/i18n.ts`). Se trocar de domínio, defina `NEXT_PUBLIC_SITE_URL` na Vercel ou atualize esse padrão.
 
 ## Referências de design
 
