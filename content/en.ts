@@ -31,6 +31,21 @@ export const en: Dictionary = {
     ctaContact: "Contact",
     stackLabel: "Core technologies",
     stack: ["Python", "SQL", "AWS", "dbt", "Airflow"],
+    credential: {
+      label: "Professional certificate",
+      title: "DeepLearning.AI Data Engineering · AWS",
+      verify: "Verify on Coursera",
+    },
+    trace: {
+      label: "How data moves through my pipelines",
+      stages: [
+        { name: "Source", note: "API or CSV, checked against a contract" },
+        { name: "Bronze", note: "raw data, with batch and timestamp" },
+        { name: "Silver", note: "typed, explicit grain" },
+        { name: "Gold", note: "ready for analysis" },
+        { name: "Checks", note: "only what passes is published" },
+      ],
+    },
   },
   projects: {
     eyebrow: "Projects",
@@ -146,9 +161,13 @@ export const en: Dictionary = {
     },
     certificate: {
       label: "Professional certificate",
-      title: "Data Engineering Professional Certificate",
+      title: "DeepLearning.AI Data Engineering",
       issuer: "DeepLearning.AI and Amazon Web Services, via Coursera",
       date: "Nov 2026",
+      verifyUrl: "https://coursera.org/verify/professional-cert/3I5PQUWXSZFI",
+      verifyCta: "Verify certificate",
+      imageAlt: "DeepLearning.AI Data Engineering professional certificate issued by Coursera to Henrique Daniel da Rocha on November 13, 2026, listing the four completed courses.",
+      coursesLabel: "The 4 courses in the program",
       courses: [
         { title: "Introduction to Data Engineering", date: "Jun 2026", verifyUrl: verify("QCYPPTBVDW11") },
         { title: "Source Systems, Data Ingestion, and Pipelines", date: "Aug 2026", verifyUrl: verify("1WFJEJ2N1XZM") },
@@ -179,7 +198,7 @@ export const en: Dictionary = {
       "I learn by building. In my pipelines I start from the data's grain and contracts, validate before publishing, and keep the architecture proportional to the problem. Each project records what was built, its trade-offs and its known limitations.",
       "I am looking for my first role in data engineering, or a software role that works closely with data.",
     ],
-    photoAlt: "Henrique Daniel da Rocha standing, wearing a dark blazer and a white t-shirt.",
+    photoAlt: "Portrait of Henrique Daniel da Rocha in a black shirt, in an office with a bookshelf and monitor behind him.",
   },
   contact: {
     eyebrow: "Contact",

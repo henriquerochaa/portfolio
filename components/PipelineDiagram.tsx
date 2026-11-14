@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import {
   NODE_H,
@@ -200,10 +201,20 @@ export function PipelineDiagram({ id, locale, title, hint }: Props) {
         aria-live="polite"
         className="mt-6 rounded-xl border border-line bg-ink-800 p-5"
       >
-        <p className="font-mono text-xs text-brand">{current.label[locale]}</p>
-        <p className="mt-2 max-w-[68ch] text-[15px] leading-relaxed text-text-soft">
-          {current.responsibility[locale]}
-        </p>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={selected}
+            initial={{ opacity: 0, filter: "blur(2px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, filter: "blur(2px)" }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
+          >
+            <p className="font-mono text-xs text-brand">{current.label[locale]}</p>
+            <p className="mt-2 max-w-[68ch] text-[15px] leading-relaxed text-text-soft">
+              {current.responsibility[locale]}
+            </p>
+          </motion.div>
+        </AnimatePresence>
       </div>
       <p className="mt-3 font-mono text-[11px] text-text-muted">{diagram.source[locale]}</p>
     </figure>

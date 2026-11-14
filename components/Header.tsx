@@ -30,6 +30,14 @@ function Brand() {
 
 export function Header({ locale, nav, cv, altHref, anchorBase }: Props) {
   const [active, setActive] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const labels = { projetos: nav.projects, sobre: nav.about, contato: nav.contact };
 
   // scroll-spy: só na home, onde as seções existem
@@ -55,7 +63,12 @@ export function Header({ locale, nav, cv, altHref, anchorBase }: Props) {
   }, [anchorBase]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink-950/90 backdrop-blur-md">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b bg-ink-950/90 backdrop-blur-md transition-colors duration-300",
+        scrolled ? "border-line" : "border-transparent",
+      )}
+    >
       <div className="container-page flex h-16 items-center justify-between gap-6 md:h-[72px]">
         <Link href={`/${locale}`} aria-label={nav.home} className="link-quiet">
           <Brand />
@@ -69,8 +82,8 @@ export function Header({ locale, nav, cv, altHref, anchorBase }: Props) {
               aria-current={active === id ? "location" : undefined}
               className={cn(
                 "relative py-3 text-[15px] text-text-muted transition-colors duration-200 hover:text-text",
-                active === id &&
-                  "text-text after:absolute after:inset-x-0 after:bottom-2 after:h-px after:bg-brand",
+                "after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:after:transition-none",
+                active === id && "text-text after:scale-x-100",
               )}
             >
               {labels[id]}

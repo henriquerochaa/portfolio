@@ -1,11 +1,22 @@
-import { ArrowDown, Download } from "@/components/icons";
+import { ArrowDown, ArrowUpRight, Download, ExternalLink } from "@/components/icons";
+import { HeroTrace } from "@/components/HeroTrace";
 import type { Dictionary } from "@/content/types";
 
-export function Hero({ t, cv }: { t: Dictionary["hero"]; cv: string | null }) {
+export function Hero({
+  t,
+  cv,
+  credentialUrl,
+  external,
+}: {
+  t: Dictionary["hero"];
+  cv: string | null;
+  credentialUrl: string;
+  external: string;
+}) {
   return (
     <section aria-labelledby="h-hero" className="pb-24 pt-20 md:pb-32 md:pt-28">
-      <div className="container-page">
-        <div className="hero-in max-w-[860px]">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
+        <div className="hero-in max-w-[860px] lg:col-span-8">
           <p style={{ "--i": 0 } as React.CSSProperties} className="text-lg font-medium text-text">
             {t.name}
           </p>
@@ -53,6 +64,24 @@ export function Hero({ t, cv }: { t: Dictionary["hero"]; cv: string | null }) {
               ))}
             </ul>
           </div>
+          <p
+            style={{ "--i": 6 } as React.CSSProperties}
+            className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-muted"
+          >
+            <span className="font-mono text-xs text-brand">{t.credential.label}</span>
+            <span className="text-text-soft">{t.credential.title}</span>
+            <ExternalLink
+              href={credentialUrl}
+              srHint={external}
+              className="inline-flex min-h-11 items-center gap-1 text-text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-text"
+            >
+              {t.credential.verify}
+              <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+            </ExternalLink>
+          </p>
+        </div>
+        <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
+          <HeroTrace t={t.trace} />
         </div>
       </div>
     </section>

@@ -197,6 +197,89 @@
   animation-delay: calc(var(--i, 0) * 60ms);
 }
 
+/* Traço do pipeline no hero: ciclo de 6 s, sinal percorre 5 etapas (cada etapa = 64 px) */
+.hero-trace {
+  --cycle: 6s;
+  --step: 64px;
+  animation: hero-in 700ms var(--ease-hero) 420ms both;
+}
+.trace-line {
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 14px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.trace-dot {
+  position: absolute;
+  left: 3px;
+  top: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--accent-hover);
+  box-shadow: 0 0 10px 2px color-mix(in oklab, var(--accent) 55%, transparent);
+  animation: trace-move var(--cycle) cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+@keyframes trace-move {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(calc(var(--step) * 4));
+    opacity: 1;
+  }
+  84%,
+  100% {
+    transform: translateY(calc(var(--step) * 4));
+    opacity: 0;
+  }
+}
+.trace-stage {
+  position: relative;
+  min-height: 44px;
+  color: var(--text-muted);
+  animation: trace-glow var(--cycle) ease infinite;
+  animation-delay: calc(var(--s) * var(--cycle) * 0.165);
+}
+.trace-node {
+  position: absolute;
+  left: -27px;
+  top: 4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-950);
+  animation: trace-node var(--cycle) ease infinite;
+  animation-delay: inherit;
+}
+@keyframes trace-glow {
+  0%,
+  100% {
+    color: var(--text-muted);
+  }
+  4%,
+  18% {
+    color: var(--text);
+  }
+}
+@keyframes trace-node {
+  0%,
+  100% {
+    border-color: var(--line-strong);
+  }
+  4%,
+  18% {
+    border-color: var(--accent);
+  }
+}
+
 /* Card inteiro clicável: anel de foco quando o link do título recebe foco por teclado */
 .project-card:has(a:focus-visible) {
   outline: 2px solid var(--accent);
@@ -225,8 +308,17 @@
   .flow-signal {
     display: none;
   }
-  .hero-in > * {
-    animation-name: none;
+  .hero-in > *,
+  .hero-trace,
+  .trace-stage,
+  .trace-node {
+    animation: none;
+  }
+  .trace-dot {
+    display: none;
+  }
+  .trace-stage {
+    color: var(--text-soft);
   }
   .project-card,
   .project-card .card-indicator,

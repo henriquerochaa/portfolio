@@ -43,6 +43,8 @@ export interface Dictionary {
     ctaContact: string;
     stackLabel: string;
     stack: string[];
+    credential: { label: string; title: string; verify: string };
+    trace: { label: string; stages: { name: string; note: string }[] };
   };
   projects: {
     eyebrow: string;
@@ -75,6 +77,10 @@ export interface Dictionary {
       title: string;
       issuer: string;
       date: string;
+      verifyUrl: string;
+      verifyCta: string;
+      imageAlt: string;
+      coursesLabel: string;
       courses: { title: string; date: string; verifyUrl: string }[];
       verify: string;
     };

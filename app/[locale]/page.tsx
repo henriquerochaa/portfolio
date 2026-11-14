@@ -38,7 +38,12 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
     <>
       <Header locale={locale} nav={t.nav} cv={cv} altHref={`/${other}`} anchorBase="" />
       <main id="conteudo">
-        <Hero t={t.hero} cv={cv} />
+        <Hero
+          t={t.hero}
+          cv={cv}
+          credentialUrl={t.education.certificate.verifyUrl}
+          external={t.external}
+        />
         <Projects t={t.projects} locale={locale} external={t.external} />
         <Skills t={t.skills} />
         <Education t={t.education} external={t.external} />

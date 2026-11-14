@@ -31,6 +31,21 @@ export const pt: Dictionary = {
     ctaContact: "Contato",
     stackLabel: "Tecnologias principais",
     stack: ["Python", "SQL", "AWS", "dbt", "Airflow"],
+    credential: {
+      label: "Certificado profissional",
+      title: "DeepLearning.AI Data Engineering · AWS",
+      verify: "Verificar na Coursera",
+    },
+    trace: {
+      label: "Como um dado avança nos meus pipelines",
+      stages: [
+        { name: "Fonte", note: "API ou CSV, validado por contrato" },
+        { name: "Bronze", note: "dado bruto, com lote e horário" },
+        { name: "Silver", note: "tipado, grão explícito" },
+        { name: "Gold", note: "pronto para análise" },
+        { name: "Verificações", note: "só publica o que passa" },
+      ],
+    },
   },
   projects: {
     eyebrow: "Projetos",
@@ -146,9 +161,13 @@ export const pt: Dictionary = {
     },
     certificate: {
       label: "Certificado profissional",
-      title: "Data Engineering Professional Certificate",
+      title: "DeepLearning.AI Data Engineering",
       issuer: "DeepLearning.AI e Amazon Web Services, via Coursera",
       date: "nov. 2026",
+      verifyUrl: "https://coursera.org/verify/professional-cert/3I5PQUWXSZFI",
+      verifyCta: "Verificar certificado",
+      imageAlt: "Certificado profissional DeepLearning.AI Data Engineering emitido pela Coursera para Henrique Daniel da Rocha em 13 de novembro de 2026, com os quatro cursos concluídos.",
+      coursesLabel: "Os 4 cursos da especialização",
       courses: [
         { title: "Introduction to Data Engineering", date: "jun. 2026", verifyUrl: verify("QCYPPTBVDW11") },
         { title: "Source Systems, Data Ingestion, and Pipelines", date: "ago. 2026", verifyUrl: verify("1WFJEJ2N1XZM") },
@@ -179,7 +198,7 @@ export const pt: Dictionary = {
       "Aprendo construindo. Nos pipelines, começo pelo grão e pelos contratos dos dados, valido antes de publicar e mantenho a arquitetura do tamanho do problema. Cada projeto registra o que foi feito, os trade-offs e as limitações conhecidas.",
       "Procuro minha primeira posição em Engenharia de Dados, ou em uma função de software com atuação próxima a dados.",
     ],
-    photoAlt: "Henrique Daniel da Rocha, de pé, vestindo blazer escuro e camiseta branca.",
+    photoAlt: "Retrato de Henrique Daniel da Rocha, de camisa preta, em um escritório com estante e monitor ao fundo.",
   },
   contact: {
     eyebrow: "Contato",
