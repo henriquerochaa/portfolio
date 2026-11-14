@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Tokens do canvas "Portfólio — Henrique Daniel da Rocha" (design-portfolio/) */
+:root {
+  --ink-950: #0b0d10; /* fundo */
+  --ink-900: #0f1318; /* painel de diagrama */
+  --ink-850: #10141a; /* tag */
+  --ink-800: #14181d; /* superfície */
+  --line: #29313b; /* borda */
+  --line-strong: #3a4552;
+  --line-hover: #4b6177;
+  --text: #e8eaed;
+  --text-soft: #c3cad2;
+  --text-muted: #9ba4af;
+  --accent: #83a9c7;
+  --accent-hover: #9bbad3;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-hero: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* variáveis do shadcn/ui apontando para o mesmo tema escuro */
+  --background: var(--ink-950);
+  --foreground: var(--text);
+  --card: var(--ink-800);
+  --card-foreground: var(--text);
+  --popover: var(--ink-950);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--ink-950);
+  --secondary: var(--ink-800);
+  --secondary-foreground: var(--text);
+  --muted: var(--ink-800);
+  --muted-foreground: var(--text-muted);
+  --accent-ui: var(--ink-800);
+  --destructive: #e5484d;
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--accent);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-ui);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-850: var(--ink-850);
+  --color-ink-800: var(--ink-800);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-hover: var(--line-hover);
+  --color-text: var(--text);
+  --color-text-soft: var(--text-soft);
+  --color-text-muted: var(--text-muted);
+  --color-brand: var(--accent);
+  --color-brand-hover: var(--accent-hover);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+  --font-heading: var(--font-sans);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.5;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  code {
+    @apply font-mono text-[0.9em] text-text-soft;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-[13px] tracking-[0.02em] text-brand;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-md border border-line bg-ink-850 px-2.5 py-1.5 font-mono text-xs text-text-soft;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-[22px] text-[15px] font-medium;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      transform 140ms var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    @apply bg-brand text-ink-950;
+  }
+  .btn-secondary {
+    @apply border border-line-strong text-text;
+  }
+  .link-quiet {
+    @apply inline-flex min-h-11 items-center gap-1.5 text-[15px] text-text-muted;
+    transition: color 180ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      @apply bg-brand-hover;
+    }
+    .btn-secondary:hover {
+      @apply border-brand text-white;
+    }
+    .link-quiet:hover {
+      @apply text-text;
+    }
+  }
+
+  /* Card de projeto: hover lift 4px + borda iluminada + indicador (200–250 ms) */
+  .project-card {
+    transition:
+      transform 220ms var(--ease-out),
+      border-color 220ms ease;
+  }
+  .project-card .card-indicator {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+      opacity 200ms ease,
+      transform 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-hover);
+    }
+    .project-card:hover .card-indicator {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  .project-card:focus-within {
+    border-color: var(--line-hover);
+  }
+  .project-card:focus-within .card-indicator {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Hero: staggered reveal (fade + 16px, 60 ms entre itens). CSS puro, roda antes da hidratação. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.hero-in > * {
+  animation: hero-in 600ms var(--ease-hero) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Card inteiro clicável: anel de foco quando o link do título recebe foco por teclado */
+.project-card:has(a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Fluxo animado do diagrama: sinal percorre as conexões; pausa fora da tela */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+.flow-signal {
+  stroke-dasharray: 6 58;
+  animation: flow-dash 2.8s linear infinite;
+  animation-play-state: paused;
+}
+[data-inview="true"] .flow-signal {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flow-signal {
+    display: none;
+  }
+  .hero-in > * {
+    animation-name: none;
+  }
+  .project-card,
+  .project-card .card-indicator,
+  .btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}

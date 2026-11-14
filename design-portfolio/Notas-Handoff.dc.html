@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Notas de comportamento e animação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B0D10}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.navl{color:#9BA4AF;font-size:15px;padding:12px 0;transition:color .2s}
+.navl:hover{color:#E8EAED}
+.navl:focus-visible,.btn:focus-visible,.lnk:focus-visible{outline:2px solid #83A9C7;outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-size:15px;font-weight:500;transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.btn-p{background:#83A9C7;color:#0B0D10}
+.btn-p:hover{background:#9BBAD3}
+.btn-s{border:1px solid #3A4552;color:#E8EAED}
+.btn-s:hover{border-color:#83A9C7}
+.btn:active{transform:translateY(1px)}
+.lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#9BA4AF;font-size:15px;transition:color .2s}
+.lnk:hover{color:#E8EAED}
+.card{transition:transform .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-3px);border-color:#4B6177}
+.ph{color:#9BA4AF;border-bottom:1px dashed #5A6674}
+.tag{font-size:12px;padding:6px 10px;border:1px solid #29313B;border-radius:6px;color:#C3CAD2;background:#10141A}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</helmet>
+<div id="topo" style="font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:#0B0D10;color:#E8EAED;line-height:1.5;-webkit-font-smoothing:antialiased">
+<div style="width:1440px;box-sizing:border-box;padding:64px"><div style="font-family:'Inter',system-ui,sans-serif"><p class="mono" style="margin:0 0 16px;font-size:12px;letter-spacing:.14em;color:#83A9C7">HANDOFF · COMPORTAMENTO E ANIMAÇÃO</p><h1 style="margin:0 0 20px;font-size:48px;line-height:1.08;font-weight:600;letter-spacing:-.03em">Notas para implementação</h1><p style="margin:0 0 40px;max-width:680px;font-size:17px;line-height:1.65;color:#9BA4AF">O protótipo mostra estados; as animações são especificadas aqui. Prioridade: não afetar LCP nem CLS.</p>
+<div style="display:grid;grid-template-columns:1.1fr 1.2fr 2.2fr 1.2fr 2fr;gap:24px;padding-bottom:12px"><span class="mono" style="font-size:11px;letter-spacing:.12em;color:#9BA4AF">ANIMAÇÃO</span><span class="mono" style="font-size:11px;letter-spacing:.12em;color:#9BA4AF">GATILHO</span><span class="mono" style="font-size:11px;letter-spacing:.12em;color:#9BA4AF">COMPORTAMENTO</span><span class="mono" style="font-size:11px;letter-spacing:.12em;color:#9BA4AF">DURAÇÃO / EASING</span><span class="mono" style="font-size:11px;letter-spacing:.12em;color:#9BA4AF">FALLBACK</span></div><div style="display:grid;grid-template-columns:1.1fr 1.2fr 2.2fr 1.2fr 2fr;gap:24px;padding:16px 0;border-top:1px solid #29313B;font-size:14px;line-height:1.6;color:#C3CAD2"><span style="font-weight:600;color:#E8EAED">1 · Entrada do hero</span><span style="">Carregamento da página</span><span style="">Fade + translateY(12px → 0) em eyebrow, H1, subtítulo, descrição e CTAs, com atraso de 60 ms entre eles.</span><span style="">400 ms · cubic-bezier(.2,.7,.2,1)</span><span style="">Conteúdo visível por padrão; a animação só é ativada se a classe <code>js</code> existir. Não adiar o LCP.</span></div><div style="display:grid;grid-template-columns:1.1fr 1.2fr 2.2fr 1.2fr 2fr;gap:24px;padding:16px 0;border-top:1px solid #29313B;font-size:14px;line-height:1.6;color:#C3CAD2"><span style="font-weight:600;color:#E8EAED">2 · Revelação por scroll</span><span style="">Seção entra no viewport (IntersectionObserver, 15%)</span><span style="">Fade + translateY(16px → 0), uma vez por elemento.</span><span style="">320 ms · ease-out</span><span style="">Sem JS ou com reduced-motion: tudo visível, sem transição.</span></div><div style="display:grid;grid-template-columns:1.1fr 1.2fr 2.2fr 1.2fr 2fr;gap:24px;padding:16px 0;border-top:1px solid #29313B;font-size:14px;line-height:1.6;color:#C3CAD2"><span style="font-weight:600;color:#E8EAED">3 · Cards de projeto</span><span style="">Hover / foco dentro do card</span><span style="">translateY(−3px) e borda #29313B → #4B6177. Sem sombra forte.</span><span style="">180–240 ms · ease</span><span style="">Foco por teclado aplica o mesmo estilo no card e anel no link.</span></div><div style="display:grid;grid-template-columns:1.1fr 1.2fr 2.2fr 1.2fr 2fr;gap:24px;padding:16px 0;border-top:1px solid #29313B;font-size:14px;line-height:1.6;color:#C3CAD2"><span style="font-weight:600;color:#E8EAED">4 · Links e botões</span><span style="">Hover, foco, clique</span><span style="">Hover discreto (cor/borda); foco: anel 2px acento + offset 3px; clique: translateY(1px).</span><span style="">150–200 ms</span><span style="">Foco nunca removido. Estados também visíveis sem cor (borda/anel).</span></div><div style="display:grid;grid-template-columns:1.1fr 1.2fr 2.2fr 1.2fr 2fr;gap:24px;padding:16px 0;border-top:1px solid #29313B;font-size:14px;line-height:1.6;color:#C3CAD2"><span style="font-weight:600;color:#E8EAED">5 · Navegação</span><span style="">Clique em âncora; rolagem</span><span style="">Scroll suave com scroll-margin-top 88px; item ativo (scroll-spy) com texto claro + sublinhado de 1px no acento.</span><span style="">Scroll nativo</span><span style="">Sem JS: âncoras nativas funcionam; sem item ativo.</span></div><div style="display:grid;grid-template-columns:1.1fr 1.2fr 2.2fr 1.2fr 2fr;gap:24px;padding:16px 0;border-top:1px solid #29313B;font-size:14px;line-height:1.6;color:#C3CAD2"><span style="font-weight:600;color:#E8EAED">6 · Diagramas</span><span style="">Entrada do diagrama no viewport (opcional)</span><span style="">Linhas desenham via stroke-dashoffset; nós aparecem com fade em sequência de 80 ms. Sem loops.</span><span style="">600–900 ms total, uma vez</span><span style="">Reduced-motion: diagrama estático final.</span></div><div style="display:grid;grid-template-columns:1.1fr 1.2fr 2.2fr 1.2fr 2fr;gap:24px;padding:16px 0;border-top:1px solid #29313B;font-size:14px;line-height:1.6;color:#C3CAD2"><span style="font-weight:600;color:#E8EAED">7 · Preferência de movimento</span><span style="">prefers-reduced-motion: reduce</span><span style="">Desliga reveal, translate, desenho de linhas e scroll suave.</span><span style="">—</span><span style="">Nenhuma informação depende de animação.</span></div>
+<div style="height:48px"></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<div style="border:1px solid #29313B;border-radius:16px;background:#14181D;padding:28px"><p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.12em;color:#83A9C7">PERFORMANCE</p><ul style="margin:0;padding-left:18px;display:grid;gap:8px;font-size:14px;line-height:1.6;color:#C3CAD2"><li>Animar só <code>opacity</code> e <code>transform</code>.</li><li>Reservar espaço de imagens (aspect-ratio 3:4) para evitar CLS.</li><li>Foto: servir em alta resolução quando recebida; hoje usar o tamanho nativo, sem esticar.</li><li>Fontes com <code>display=swap</code>; sem parallax.</li></ul></div>
+<div style="border:1px solid #29313B;border-radius:16px;background:#14181D;padding:28px"><p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.12em;color:#83A9C7">ACESSIBILIDADE</p><ul style="margin:0;padding-left:18px;display:grid;gap:8px;font-size:14px;line-height:1.6;color:#C3CAD2"><li>Link “Pular para o conteúdo” visível ao receber foco.</li><li>Menu mobile: botão com aria-expanded, foco preso, Esc fecha, foco volta ao botão.</li><li>Links externos com rel noopener e aviso para leitor de tela.</li><li>Alvos ≥ 44 px; contraste AA; estado nunca só por cor.</li></ul></div>
+<div style="border:1px solid #29313B;border-radius:16px;background:#14181D;padding:28px"><p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.12em;color:#83A9C7">SEMÂNTICA E SEO</p><ul style="margin:0;padding-left:18px;display:grid;gap:8px;font-size:14px;line-height:1.6;color:#C3CAD2"><li>Um único H1 por página (home: nome; estudo de caso: título do projeto).</li><li>Landmarks: header, nav, main, section com aria-labelledby, footer.</li><li>Title e meta description por página; Open Graph com imagem a definir.</li><li>Ano do rodapé gerado dinamicamente.</li></ul></div>
+</div><div style="height:32px"></div>
+<div style="border:1px solid #29313B;border-radius:16px;background:#14181D;padding:28px;max-width:640px"><p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.12em;color:#83A9C7">BREAKPOINTS</p><p style="margin:0;font-size:14px;line-height:1.7;color:#C3CAD2">≥1200: container 1200, 12 colunas · 768–1199: 8 colunas, cards de projeto em 1 coluna · ≤767: 1 coluna, margem 20, header com botão de menu, diagramas verticais, botões em largura total.</p></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

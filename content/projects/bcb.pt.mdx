@@ -1,0 +1,41 @@
+## Problema
+
+Câmbio, juros e inflação são publicados pelo Banco Central em séries diárias e mensais, e o BCB corrige valores de datas passadas depois da publicação. Uma ingestão ingênua ou recarrega tudo sempre, ou perde essas revisões sem perceber.
+
+## Solução
+
+Um pipeline incremental em Python que baixa três séries da API SGS (dólar PTAX de venda, meta Selic e IPCA mensal), relê uma janela recente a cada execução para capturar revisões e organiza os dados em Bronze, Silver e Gold em Parquet, com SQL no DuckDB. Nada que reprove nas verificações chega às camadas publicadas.
+
+## Arquitetura
+
+<Diagram />
+
+## Implementação
+
+- **Nem todo 404 é erro.** A API responde 404 com `Value(s) not found` quando a janela não tem dados. Só esse caso significa "sem dados novos"; qualquer outro 4xx ou 5xx interrompe a execução.
+- **Marca-d'água com releitura.** A busca começa na última data conhecida menos 30 dias (90 no IPCA), em janelas de menos de 10 anos. Um teste cobre exatamente a correção retroativa.
+- **Revisão é parte do modelo.** Linhas relidas entram na Bronze como lote novo. A Silver é reconstruída a partir da Bronze em toda execução e fica com o lote mais recente por (`serie`, `data`).
+- **Rejeitados com motivo.** Linhas inválidas vão para uma tabela com a linha original, a regra violada e o lote, e a contagem por regra fica em `_quality.json`.
+- **A conta precisa fechar.** Cada execução confere `Bronze = Silver + rejeitadas + sobrescritas`, contando direto dos arquivos.
+- **Write-audit-publish.** Silver e Gold candidatas são montadas no staging e verificadas; só então são trocadas juntas, por renomeações com caminho de volta. Se o processo cair no meio, a execução seguinte restaura o par anterior.
+
+Stack: Python, httpx, DuckDB, Parquet, SQL, pytest, Ruff, ty e GitHub Actions.
+
+## Trade-offs
+
+- **Sem retry para 5xx.** Só há nova tentativa quando a conexão falha; uma coleta agendada precisaria tratar isso.
+- **Janela limitada.** Revisões anteriores à janela de releitura só entram com uma nova carga completa.
+- **Sem transação de verdade.** A troca usa renomeações em sequência, não um formato de tabela transacional como Iceberg ou Delta; todo estado intermediário tem caminho de volta, mas não é atômico.
+- **Sem concorrência e sem agendamento.** Duas execuções sobre a mesma pasta `data/` não são suportadas.
+- **Recalcular em vez de mesclar.** Com cerca de 19 mil linhas, reconstruir a Silver inteira é mais simples e determinístico do que mesclar alterações.
+
+## Resultados
+
+| Execução | Linhas novas | Bronze | Silver | Sobrescritas | Gold |
+|---|---:|---:|---:|---:|---:|
+| Carga completa | 18.613 | 18.613 | 18.613 | 0 | 389 meses |
+| Incremental | 56 | 18.669 | 18.613 | 56 | 389 meses |
+
+Na execução incremental, as 56 linhas relidas entraram como lote novo e substituíram os valores anteriores na Silver, por isso o total continua em 18.613. Zero linhas rejeitadas nas duas execuções contra a API real (05/11/2026).
+
+São 67 testes, nenhum acessa a rede: o cliente HTTP usa respostas reais gravadas. Eles cobrem do 404 de janela vazia até queda no meio da troca de camadas. O CI roda lint, formatação, checagem de tipos e testes a cada push.

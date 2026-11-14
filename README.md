@@ -1,0 +1,36 @@
+# Portfólio — Henrique Daniel da Rocha
+
+Site pessoal com foco em Engenharia de Dados. Estático, em português e inglês (`/pt` e `/en`).
+
+**Stack:** Next.js 15 (App Router, `output: "export"`) · TypeScript · Tailwind CSS 4 · shadcn/ui · Motion · Lucide · MDX · Vercel.
+
+## Rodar localmente
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # gera o site estático em out/
+npm run lint
+```
+
+## Onde editar o conteúdo
+
+| O quê | Arquivo |
+|---|---|
+| Textos da home, competências, formação, contato | `content/pt.ts` e `content/en.ts` |
+| Estudos de caso | `content/projects/<projeto>.<idioma>.mdx` |
+| Diagramas de arquitetura (nós, ligações, responsabilidades) | `content/diagrams/index.ts` |
+| Leituras técnicas (bloco oculto enquanto a lista estiver vazia) | `education.readings.items` em `content/*.ts` |
+| Tema (cores, fontes, animações) | `app/globals.css` |
+
+## Currículo
+
+Coloque `public/cv-pt.pdf` e `public/cv-en.pdf`. Os botões de currículo só aparecem quando o arquivo existe no momento do build.
+
+## Deploy
+
+Conecte o repositório na Vercel (framework detectado automaticamente). Defina `NEXT_PUBLIC_SITE_URL` com o domínio final para o sitemap e as URLs canônicas.
+
+## Referências de design
+
+`design-portfolio/` guarda os artboards do canvas original do claude.ai. Eles definem o visual; a estrutura e os textos seguem o documento de posicionamento.

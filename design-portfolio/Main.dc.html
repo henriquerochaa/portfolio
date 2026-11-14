@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Home desktop — Henrique Daniel da Rocha</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B0D10}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.navl{color:#9BA4AF;font-size:15px;padding:12px 0;transition:color .2s}
+.navl:hover{color:#E8EAED}
+.navl:focus-visible,.btn:focus-visible,.lnk:focus-visible{outline:2px solid #83A9C7;outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-size:15px;font-weight:500;transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.btn-p{background:#83A9C7;color:#0B0D10}
+.btn-p:hover{background:#9BBAD3}
+.btn-s{border:1px solid #3A4552;color:#E8EAED}
+.btn-s:hover{border-color:#83A9C7;color:#fff}
+.btn:active{transform:translateY(1px)}
+.lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#9BA4AF;font-size:15px;transition:color .2s}
+.lnk:hover{color:#E8EAED}
+.card{transition:transform .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-3px);border-color:#4B6177}
+.ph{color:#9BA4AF;border-bottom:1px dashed #5A6674}
+.tag{font-size:12px;padding:6px 10px;border:1px solid #29313B;border-radius:6px;color:#C3CAD2;background:#10141A}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</helmet>
+<div id="topo" style="font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:#0B0D10;color:#E8EAED;line-height:1.5;-webkit-font-smoothing:antialiased">
+
+<header style="position:sticky;top:0;z-index:10;background:rgba(11,13,16,.92);border-bottom:1px solid #29313B">
+<div style="max-width:1200px;margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+<a href="#topo" class="lnk" aria-label="Henrique Daniel da Rocha — início" style="font-size:22px;font-weight:600;letter-spacing:-.02em;color:#E8EAED">HD<span style="color:#83A9C7">.</span></a>
+<nav aria-label="Principal" style="display:flex;align-items:center;gap:32px">
+<a class="navl" href="#sobre">Sobre</a>
+<a class="navl" href="#projetos">Projetos</a>
+<a class="navl" href="#competencias">Competências</a>
+<a class="navl" href="#formacao">Formação</a>
+<a class="navl" href="#contato">Contato</a>
+<a class="btn btn-s" href="/cv.pdf" style="min-height:44px;padding:0 16px;font-size:14px">Currículo PDF</a>
+</nav>
+</div>
+</header>
+
+<main id="conteudo">
+
+<section aria-labelledby="h-hero" style="padding:112px 0 120px">
+<div style="max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center">
+<div style="grid-column:span 8">
+<p class="mono" style="margin:0 0 28px;font-size:13px;letter-spacing:.14em;color:#83A9C7">SOFTWARE ENGINEERING × DATA ENGINEERING</p>
+<h1 id="h-hero" style="margin:0;font-size:76px;line-height:1.04;font-weight:600;letter-spacing:-.035em">Henrique Daniel<br>da Rocha</h1>
+<p style="margin:24px 0 0;font-size:24px;line-height:1.3;color:#9BA4AF;font-weight:400">Software Engineering | Data Engineering</p>
+<p style="margin:28px 0 0;max-width:600px;font-size:19px;line-height:1.55;color:#E8EAED">Desenvolvo soluções de software e engenharia de dados, com foco em pipelines confiáveis, arquitetura sustentável e qualidade.</p><p class="mono" style="margin:20px 0 0;font-size:12px;letter-spacing:.06em;line-height:1.8;color:#9BA4AF">Python · SQL · Airflow · dbt · DuckDB · PostgreSQL</p>
+<div style="margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<a class="btn btn-p" href="#projetos">Ver projetos
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn btn-s" href="/cv.pdf">Baixar currículo
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+<span style="width:1px;height:24px;background:#29313B;margin:0 8px" aria-hidden="true"></span>
+<a class="lnk" href="https://github.com/henriquerochaa">GitHub
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+<a class="lnk" href="https://www.linkedin.com/in/henrique-daniel-rocha/">LinkedIn
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</div>
+</div>
+<div style="grid-column:span 4;display:flex;justify-content:flex-end" aria-hidden="true">
+<svg width="320" height="300" viewBox="0 0 360 300" fill="none">
+<path d="M20 60H110V150H200" stroke="#29313B" stroke-width="1.5"/>
+<path d="M20 150H110" stroke="#29313B" stroke-width="1.5"/>
+<path d="M20 240H110V150" stroke="#29313B" stroke-width="1.5"/>
+<path d="M224 150H270V80H340" stroke="#3A4C5E" stroke-width="1.5"/>
+<path d="M270 150V220H340" stroke="#29313B" stroke-width="1.5" stroke-dasharray="4 6"/>
+<rect x="8" y="48" width="24" height="24" rx="6" fill="#0B0D10" stroke="#3A4552" stroke-width="1.5"/>
+<rect x="8" y="138" width="24" height="24" rx="6" fill="#0B0D10" stroke="#3A4552" stroke-width="1.5"/>
+<rect x="8" y="228" width="24" height="24" rx="6" fill="#0B0D10" stroke="#3A4552" stroke-width="1.5"/>
+<rect x="188" y="132" width="36" height="36" rx="9" fill="#14181D" stroke="#83A9C7" stroke-width="1.5"/>
+<circle cx="206" cy="150" r="4" fill="#83A9C7"/>
+<rect x="328" y="68" width="24" height="24" rx="6" fill="#14181D" stroke="#83A9C7" stroke-width="1.5"/>
+<rect x="328" y="208" width="24" height="24" rx="6" fill="#0B0D10" stroke="#3A4552" stroke-width="1.5"/>
+<circle cx="110" cy="150" r="3" fill="#3A4C5E"/>
+<circle cx="270" cy="150" r="3" fill="#3A4C5E"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section id="sobre" aria-labelledby="h-sobre" style="padding:112px 0;border-top:1px solid #29313B">
+<div style="max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start">
+<div style="grid-column:span 7">
+<p class="mono" style="margin:0 0 16px;font-size:12px;letter-spacing:.14em;color:#83A9C7">01 — SOBRE MIM</p>
+<h2 id="h-sobre" style="margin:0 0 32px;font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.02em">Engenharia de software como base, dados como foco.</h2>
+<p style="margin:0 0 20px;max-width:620px;font-size:18px;line-height:1.65;color:#C3CAD2">Minha formação é em Engenharia de Software, pela UniBrasil. Ao longo do caminho, o interesse foi se concentrando em Engenharia de Dados: como os dados chegam, são transformados e se tornam confiáveis o bastante para sustentar decisões.</p>
+<p style="margin:0;max-width:620px;font-size:18px;line-height:1.65;color:#C3CAD2">Gosto de sistemas que se explicam sozinhos — arquitetura clara, testes, rastreabilidade — e de evoluir tecnicamente construindo projetos em que cada decisão possa ser justificada.</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px"><div style="border:1px solid #29313B;border-radius:12px;background:#14181D;padding:16px 18px"><p class="mono" style="margin:0 0 6px;font-size:11px;letter-spacing:.12em;color:#83A9C7">FORMAÇÃO</p><p style="margin:0;font-size:15px;line-height:1.4;color:#E8EAED">Engenharia de Software · UniBrasil · 2026</p></div><div style="border:1px solid #29313B;border-radius:12px;background:#14181D;padding:16px 18px"><p class="mono" style="margin:0 0 6px;font-size:11px;letter-spacing:.12em;color:#83A9C7">FOCO</p><p style="margin:0;font-size:15px;line-height:1.4;color:#E8EAED">Engenharia de Dados</p></div><div style="border:1px solid #29313B;border-radius:12px;background:#14181D;padding:16px 18px"><p class="mono" style="margin:0 0 6px;font-size:11px;letter-spacing:.12em;color:#83A9C7">EM DESTAQUE</p><p style="margin:0;font-size:15px;line-height:1.4;color:#E8EAED">2 pipelines publicados no GitHub</p></div></div>
+</div>
+<div style="grid-column:9 / span 4">
+<div role="img" aria-label="Espaço reservado para a foto de perfil, proporção 3:4" style="width:100%;max-width:320px;margin-left:auto;aspect-ratio:3/4;box-sizing:border-box;border:1px dashed #5A6674;border-radius:12px;background:#14181D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px">
+<span style="font-size:48px;font-weight:600;letter-spacing:-.03em;color:#3A4552">HD<span style="color:#83A9C7">.</span></span>
+<span class="mono" style="font-size:12px;line-height:1.6;color:#9BA4AF">foto_perfil.png<br>enquadramento 3:4<br>cantos 12 px · sem esticar</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="projetos" aria-labelledby="h-proj" style="padding:112px 0;border-top:1px solid #29313B"><div style="max-width:1200px;margin:0 auto;padding:0 32px"><p class="mono" style="margin:0 0 16px;font-size:12px;letter-spacing:.14em;color:#83A9C7">02 — PROJETOS EM DESTAQUE</p>
+<h2 id="h-proj" style="margin:0 0 20px;font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.02em">Projetos que mostram o raciocínio, não só as ferramentas.</h2>
+<p style="margin:0 0 56px;max-width:640px;font-size:18px;line-height:1.65;color:#9BA4AF">Projetos pessoais de estudo, com repositório e estudo de caso. Cada um documenta decisões, trade-offs e limitações.</p><article class="card" style="background:#14181D;border:1px solid #29313B;border-radius:16px;padding:48px;margin-bottom:32px">
+<div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px"><div style="grid-column:span 5;display:flex;flex-direction:column"><p class="mono" style="margin:0 0 16px;font-size:12px;letter-spacing:.12em;color:#83A9C7">PROJETO 01 · PIPELINE ANALÍTICO BATCH</p>
+<h3 style="margin:0 0 16px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.02em">Olist Delivery Review Pipeline</h3>
+<p style="margin:0 0 28px;font-size:16px;line-height:1.65;color:#9BA4AF">Pipeline analítico batch que leva dados de pedidos, entregas e avaliações do dado bruto até tabelas prontas para análise. Construído com Python/Pandas, dbt, DuckDB e Airflow, com publicação no Postgres (Neon).</p>
+<dl style="margin:0 0 28px;display:grid;gap:14px;font-size:14px;line-height:1.55"><div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px"><dt class="mono" style="font-size:12px;color:#C3CAD2;padding-top:2px">Problema</dt><dd style="margin:0;color:#C3CAD2">Entender, de forma reprodutível, como o prazo de entrega se relaciona com a avaliação dos clientes.</dd></div><div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px"><dt class="mono" style="font-size:12px;color:#C3CAD2;padding-top:2px">Qualidade</dt><dd style="margin:0;color:#C3CAD2">Contratos YAML nas 8 fontes, 54 testes pytest e 29 verificações no dbt build (dados e unitários), com reconciliação de contagens entre camadas.</dd></div><div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px"><dt class="mono" style="font-size:12px;color:#C3CAD2;padding-top:2px">Limitações</dt><dd style="margin:0;color:#C3CAD2">Lote manual e sem CI; cada CSV é lido inteiro em memória; publicação em full refresh, sem histórico de versões.</dd></div></dl>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px"><span class="tag mono">Python</span><span class="tag mono">SQL</span><span class="tag mono">Airflow</span><span class="tag mono">dbt</span><span class="tag mono">DuckDB</span><span class="tag mono">PostgreSQL</span></div>
+<div style="margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:16px"><a class="btn btn-p" href="Caso-Desktop.dc.html">Explorar estudo de caso<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lnk" href="https://github.com/henriquerochaa/olist-delivery-review-pipeline">Ver repositório<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div></div><div style="grid-column:7 / span 6"><div style="box-sizing:border-box;background:#0F1318;border:1px solid #29313B;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<p class="mono" style="margin:0;font-size:10px;letter-spacing:.12em;color:#9BA4AF;line-height:1.5">ARQUITETURA · CONFERIDA COM O REPOSITÓRIO</p>
+<div><p class="mono" style="margin:0 0 8px;font-size:10px;letter-spacing:.12em;color:#83A9C7">FONTE</p><div style="display:flex"><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">Dados públicos Olist</span></div></div>
+<div><p class="mono" style="margin:0 0 8px;font-size:10px;letter-spacing:.12em;color:#83A9C7">PIPELINE EM CAMADAS</p><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;min-width:0;height:64px;box-sizing:border-box;border:1px solid #3A4552;background:#14181D;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:4px"><span style="font-size:13px;font-weight:500">Contratos</span><span class="mono" style="font-size:10px;color:#9BA4AF">YAML · 8 fontes</span></div><svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true" style="flex:none"><path d="M1 6H17M13 2l4 4-4 4" stroke="#5B6A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1;min-width:0;height:64px;box-sizing:border-box;border:1px solid #3A4552;background:#14181D;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:4px"><span style="font-size:13px;font-weight:500">Bronze</span><span class="mono" style="font-size:10px;color:#9BA4AF">Parquet</span></div><svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true" style="flex:none"><path d="M1 6H17M13 2l4 4-4 4" stroke="#5B6A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1;min-width:0;height:64px;box-sizing:border-box;border:1px solid #83A9C7;background:#14181D;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:4px"><span style="font-size:13px;font-weight:500">dbt</span><span class="mono" style="font-size:10px;color:#9BA4AF">Silver · views</span></div><svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true" style="flex:none"><path d="M1 6H17M13 2l4 4-4 4" stroke="#5B6A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1;min-width:0;height:64px;box-sizing:border-box;border:1px solid #83A9C7;background:#14181D;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:4px"><span style="font-size:13px;font-weight:500">dbt</span><span class="mono" style="font-size:10px;color:#9BA4AF">Gold · tabelas</span></div><svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true" style="flex:none"><path d="M1 6H17M13 2l4 4-4 4" stroke="#5B6A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1;min-width:0;height:64px;box-sizing:border-box;border:1px solid #3A4552;background:#14181D;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:4px"><span style="font-size:13px;font-weight:500">Neon</span><span class="mono" style="font-size:10px;color:#9BA4AF">schema gold</span></div></div></div>
+<div><p class="mono" style="margin:0 0 8px;font-size:10px;letter-spacing:.12em;color:#83A9C7">ORQUESTRAÇÃO · AIRFLOW</p><div style="box-sizing:border-box;border:1px dashed #3A4552;border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px"><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">ingest_bronze</span><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">build_and_test_models</span><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">publish_gold</span></div></div>
+<div><p class="mono" style="margin:0 0 8px;font-size:10px;letter-spacing:.12em;color:#83A9C7">QUALIDADE DE DADOS</p><div style="box-sizing:border-box;border:1px dashed #3A4552;border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px"><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">unicidade de chaves</span><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">nota entre 1 e 5</span><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">reconciliação entre camadas</span></div></div>
+<div><p class="mono" style="margin:0 0 8px;font-size:10px;letter-spacing:.12em;color:#83A9C7">CONSUMO</p><div style="display:flex"><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">Postgres (Neon) · role de privilégio mínimo</span></div></div>
+</div></div></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px"><div style="border-top:1px solid #29313B;padding-top:16px"><p class="mono" style="margin:0 0 8px;font-size:11px;letter-spacing:.12em;color:#83A9C7">DECISÃO 01</p><p style="margin:0;font-size:14px;line-height:1.6;color:#C3CAD2"><b style="font-weight:600;color:#E8EAED">Contrato antes da Bronze.</b> Uma falha de contrato bloqueia a gravação e tudo o que vem depois.</p></div><div style="border-top:1px solid #29313B;padding-top:16px"><p class="mono" style="margin:0 0 8px;font-size:11px;letter-spacing:.12em;color:#83A9C7">DECISÃO 02</p><p style="margin:0;font-size:14px;line-height:1.6;color:#C3CAD2"><b style="font-weight:600;color:#E8EAED">Publicação que se recusa.</b> publish_gold bloqueia dbt build parcial ou reprovado e Gold mais antiga que a publicada.</p></div><div style="border-top:1px solid #29313B;padding-top:16px"><p class="mono" style="margin:0 0 8px;font-size:11px;letter-spacing:.12em;color:#83A9C7">DECISÃO 03</p><p style="margin:0;font-size:14px;line-height:1.6;color:#C3CAD2"><b style="font-weight:600;color:#E8EAED">Grão explícito.</b> Avaliações são agregadas por pedido antes do join, para não duplicar métricas.</p></div></div></article><article class="card" style="background:#14181D;border:1px solid #29313B;border-radius:16px;padding:48px">
+<div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px"><div style="grid-column:6 / span 7;grid-row:1;display:flex;flex-direction:column"><p class="mono" style="margin:0 0 16px;font-size:12px;letter-spacing:.12em;color:#83A9C7">PROJETO 02 · INGESTÃO E RASTREABILIDADE</p>
+<h3 style="margin:0 0 16px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.02em">BCB Indicators Pipeline</h3>
+<p style="margin:0 0 28px;font-size:16px;line-height:1.65;color:#9BA4AF">Pipeline incremental de três séries da API SGS do Banco Central (dólar PTAX, meta Selic e IPCA). Bronze, Silver e Gold em Parquet, SQL no DuckDB e verificações de qualidade ao fim de cada execução.</p>
+<dl style="margin:0 0 28px;display:grid;gap:14px;font-size:14px;line-height:1.55"><div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px"><dt class="mono" style="font-size:12px;color:#C3CAD2;padding-top:2px">Ingestão</dt><dd style="margin:0;color:#C3CAD2">Marca-d'água com releitura de 30 dias (90 no IPCA) e backfill em janelas de menos de 10 anos. Só o 404 “Value(s) not found” significa “sem dados novos”.</dd></div><div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px"><dt class="mono" style="font-size:12px;color:#C3CAD2;padding-top:2px">Revisões</dt><dd style="margin:0;color:#C3CAD2">Cada data fica com o valor do lote mais recente, e a conta precisa fechar: Bronze 18.669 = Silver 18.613 + 56 sobrescritas.</dd></div><div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px"><dt class="mono" style="font-size:12px;color:#C3CAD2;padding-top:2px">Limitações</dt><dd style="margin:0;color:#C3CAD2">Sem retry com backoff para 5xx; revisões anteriores à janela exigem carga completa; sem execuções simultâneas.</dd></div></dl>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px"><span class="tag mono">Ingestão</span><span class="tag mono">Revisões · superseded</span><span class="tag mono">Rastreabilidade</span><span class="tag mono">Python</span><span class="tag mono">httpx</span><span class="tag mono">DuckDB</span><span class="tag mono">Parquet</span><span class="tag mono">GitHub Actions</span></div>
+<div style="margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:16px"><a class="btn btn-p" href="https://github.com/henriquerochaa/indicadores-bcb-pipeline">Explorar estudo de caso<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="lnk" href="https://github.com/henriquerochaa/indicadores-bcb-pipeline">Ver repositório<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div></div><div style="grid-column:1 / span 5;grid-row:1"><div style="box-sizing:border-box;background:#0F1318;border:1px solid #29313B;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<p class="mono" style="margin:0;font-size:10px;letter-spacing:.12em;color:#9BA4AF;line-height:1.5">FLUXO E REGISTROS · ESQUEMA ILUSTRATIVO</p>
+<div><p class="mono" style="margin:0 0 8px;font-size:10px;letter-spacing:.12em;color:#83A9C7">FLUXO</p><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;min-width:0;height:60px;box-sizing:border-box;border:1px solid #3A4552;background:#14181D;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:4px"><span style="font-size:12px;font-weight:500">Fonte</span><span class="mono" style="font-size:10px;color:#9BA4AF">Banco Central</span></div><svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true" style="flex:none"><path d="M1 6H17M13 2l4 4-4 4" stroke="#5B6A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1;min-width:0;height:60px;box-sizing:border-box;border:1px solid #3A4552;background:#14181D;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:4px"><span style="font-size:12px;font-weight:500">Ingestão</span><span class="mono" style="font-size:10px;color:#9BA4AF">coleta</span></div><svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true" style="flex:none"><path d="M1 6H17M13 2l4 4-4 4" stroke="#5B6A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1;min-width:0;height:60px;box-sizing:border-box;border:1px solid #83A9C7;background:#14181D;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:4px"><span style="font-size:12px;font-weight:500">Tratamento</span><span class="mono" style="font-size:10px;color:#9BA4AF">revisões</span></div><svg width="18" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true" style="flex:none"><path d="M1 6H17M13 2l4 4-4 4" stroke="#5B6A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1;min-width:0;height:60px;box-sizing:border-box;border:1px solid #3A4552;background:#14181D;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:4px"><span style="font-size:12px;font-weight:500">Armazenamento</span><span class="mono" style="font-size:10px;color:#9BA4AF">rastreável</span></div></div></div>
+<div><p class="mono" style="margin:0 0 8px;font-size:10px;letter-spacing:.12em;color:#83A9C7">HISTÓRICO DE UMA CHAVE (SERIE, DATA) · EXEMPLO</p><div style="display:flex;flex-direction:column;gap:4px"><div style="box-sizing:border-box;border:1px dashed #3A4552;background:transparent;border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px"><span style="display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:400;color:#9BA4AF">Revisão anterior<span class="mono" style="font-size:10px;color:#9BA4AF">batch_id · _ingested_at</span><span class="mono" style="font-size:11px;border:1px solid #3A4552;color:#9BA4AF;border-radius:6px;padding:3px 8px;flex:none">superseded</span></div><svg width="12" height="14" viewBox="0 0 12 20" fill="none" aria-hidden="true" style="align-self:center;flex:none"><path d="M6 1V17M2 13l4 4 4-4" stroke="#5B6A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="box-sizing:border-box;border:1px dashed #3A4552;background:transparent;border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px"><span style="display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:400;color:#9BA4AF">Revisão anterior<span class="mono" style="font-size:10px;color:#9BA4AF">batch_id · _ingested_at</span><span class="mono" style="font-size:11px;border:1px solid #3A4552;color:#9BA4AF;border-radius:6px;padding:3px 8px;flex:none">superseded</span></div><svg width="12" height="14" viewBox="0 0 12 20" fill="none" aria-hidden="true" style="align-self:center;flex:none"><path d="M6 1V17M2 13l4 4 4-4" stroke="#5B6A7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="box-sizing:border-box;border:1px solid #83A9C7;background:#14181D;border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px"><span style="display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:500;color:#E8EAED">Revisão mais recente<span class="mono" style="font-size:10px;color:#9BA4AF">batch_id · _ingested_at</span><span class="mono" style="font-size:11px;border:1px solid #83A9C7;color:#83A9C7;border-radius:6px;padding:3px 8px;flex:none">vigente</span></div></div></div>
+<div><p class="mono" style="margin:0 0 8px;font-size:10px;letter-spacing:.12em;color:#83A9C7">RASTREABILIDADE</p><div style="box-sizing:border-box;border:1px dashed #3A4552;border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px"><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">serie</span><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">_ingested_at</span><span class="mono" style="font-size:11px;color:#C3CAD2;border:1px solid #3A4552;border-radius:6px;padding:5px 9px;background:#14181D">batch_id</span></div></div>
+</div></div></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px"><div style="border-top:1px solid #29313B;padding-top:16px"><p class="mono" style="margin:0 0 8px;font-size:11px;letter-spacing:.12em;color:#83A9C7">DECISÃO 01</p><p style="margin:0;font-size:14px;line-height:1.6;color:#C3CAD2"><b style="font-weight:600;color:#E8EAED">Revisão é parte do modelo.</b> Linhas relidas entram na Bronze como lote novo; a Silver guarda o lote mais recente por chave.</p></div><div style="border-top:1px solid #29313B;padding-top:16px"><p class="mono" style="margin:0 0 8px;font-size:11px;letter-spacing:.12em;color:#83A9C7">DECISÃO 02</p><p style="margin:0;font-size:14px;line-height:1.6;color:#C3CAD2"><b style="font-weight:600;color:#E8EAED">Rastreabilidade desde a coleta.</b> Bronze, Silver e rejeitados carregam batch_id e _ingested_at; rejeitados guardam a linha original e a regra violada.</p></div><div style="border-top:1px solid #29313B;padding-top:16px"><p class="mono" style="margin:0 0 8px;font-size:11px;letter-spacing:.12em;color:#83A9C7">DECISÃO 03</p><p style="margin:0;font-size:14px;line-height:1.6;color:#C3CAD2"><b style="font-weight:600;color:#E8EAED">Nada reprovado é publicado.</b> Silver e Gold candidatas são verificadas no staging e trocadas juntas, com caminho de volta.</p></div></div></article></div></section>
+
+<section aria-labelledby="h-fluxo" style="padding:112px 0;border-top:1px solid #29313B"><div style="max-width:1200px;margin:0 auto;padding:0 32px"><p class="mono" style="margin:0 0 16px;font-size:12px;letter-spacing:.14em;color:#83A9C7">03 — FLUXO DE TRABALHO</p><h2 id="h-fluxo" style="margin:0 0 56px;font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.02em">Como um problema de dados avança.</h2><div style="position:relative"><span style="position:absolute;top:4px;left:0;right:0;height:1px;background:#29313B" aria-hidden="true"></span><ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px"><li style="position:relative;padding-top:32px"><span style="position:absolute;top:0;left:0;width:10px;height:10px;border-radius:50%;background:#83A9C7" aria-hidden="true"></span><p class="mono" style="margin:0 0 12px;font-size:12px;color:#83A9C7">01</p><h3 style="margin:0 0 10px;font-size:20px;font-weight:600">Entender a fonte</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#9BA4AF">Origem, granularidade e o que pode mudar depois da coleta.</p></li><li style="position:relative;padding-top:32px"><span style="position:absolute;top:0;left:0;width:10px;height:10px;border-radius:50%;background:#83A9C7" aria-hidden="true"></span><p class="mono" style="margin:0 0 12px;font-size:12px;color:#83A9C7">02</p><h3 style="margin:0 0 10px;font-size:20px;font-weight:600">Ingerir com rastreio</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#9BA4AF">Registrar o que entrou, quando entrou e de onde veio.</p></li><li style="position:relative;padding-top:32px"><span style="position:absolute;top:0;left:0;width:10px;height:10px;border-radius:50%;background:#83A9C7" aria-hidden="true"></span><p class="mono" style="margin:0 0 12px;font-size:12px;color:#83A9C7">03</p><h3 style="margin:0 0 10px;font-size:20px;font-weight:600">Transformar e testar</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#9BA4AF">Camadas explícitas, com testes de dados entre elas.</p></li><li style="position:relative;padding-top:32px"><span style="position:absolute;top:0;left:0;width:10px;height:10px;border-radius:50%;background:#83A9C7" aria-hidden="true"></span><p class="mono" style="margin:0 0 12px;font-size:12px;color:#83A9C7">04</p><h3 style="margin:0 0 10px;font-size:20px;font-weight:600">Documentar a decisão</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#9BA4AF">Alternativas, trade-offs e limitações por escrito.</p></li></ol></div></div></section>
+
+<section id="competencias" aria-labelledby="h-comp" style="padding:112px 0;border-top:1px solid #29313B">
+<div style="max-width:1200px;margin:0 auto;padding:0 32px">
+<p class="mono" style="margin:0 0 16px;font-size:12px;letter-spacing:.14em;color:#83A9C7">04 — COMPETÊNCIAS TÉCNICAS</p>
+<h2 id="h-comp" style="margin:0 0 20px;font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.02em">Duas áreas, uma base comum.</h2>
+<p style="margin:0 0 56px;max-width:640px;font-size:18px;line-height:1.65;color:#9BA4AF">Agrupadas por domínio e por contexto de uso — onde cada tecnologia aparece, não quanto de cada uma eu “tenho”.</p>
+<div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:0">
+<div style="grid-column:span 7;box-sizing:border-box;background:#14181D;border:1px solid #29313B;border-radius:16px;padding:40px">
+<h3 style="margin:0 0 32px;font-size:24px;font-weight:600;letter-spacing:-.01em">Data Engineering</h3>
+<div style="display:grid;gap:28px">
+<div><p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.1em;color:#C3CAD2">LINGUAGEM E CONSULTA</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag mono">Python</span><span class="tag mono">SQL</span></div><p style="margin:10px 0 0;font-size:14px;color:#9BA4AF">Contexto: Olist Delivery Review Pipeline</p></div>
+<div><p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.1em;color:#C3CAD2">ORQUESTRAÇÃO E TRANSFORMAÇÃO</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag mono">Airflow</span><span class="tag mono">dbt</span><span class="tag mono">ETL / ELT</span></div><p style="margin:10px 0 0;font-size:14px;color:#9BA4AF">Contexto: Olist Delivery Review Pipeline</p></div>
+<div><p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.1em;color:#C3CAD2">ARMAZENAMENTO</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag mono">DuckDB</span><span class="tag mono">PostgreSQL</span></div><p style="margin:10px 0 0;font-size:14px;color:#9BA4AF">Contexto: Olist Delivery Review Pipeline</p></div>
+<div><p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.1em;color:#C3CAD2">MODELAGEM E NUVEM</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag mono">Modelagem dimensional</span><span class="tag mono">AWS</span></div><p style="margin:10px 0 0;font-size:14px">Contexto: esquema estrela na Gold da Olist · AWS em labs (S3, Glue, Athena, RDS)</p></div>
+</div>
+</div>
+<div style="grid-column:span 5;box-sizing:border-box;background:#14181D;border:1px solid #29313B;border-radius:16px;padding:40px">
+<h3 style="margin:0 0 32px;font-size:24px;font-weight:600;letter-spacing:-.01em">Software Engineering</h3>
+<div style="display:grid;gap:28px">
+<div><p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.1em;color:#C3CAD2">BACKEND E APIS</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag mono">Python</span><span class="tag mono">Django / DRF</span><span class="tag mono">APIs REST</span></div><p style="margin:10px 0 0;font-size:14px">Contexto: ensino de Python e Django · SEED</p></div>
+<div><p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.1em;color:#C3CAD2">PRÁTICAS DE ENGENHARIA</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag mono">Git</span><span class="tag mono">Testes</span><span class="tag mono">Arquitetura de sistemas</span></div><p style="margin:10px 0 0;font-size:14px">Contexto: Git, pytest, Ruff e ty nos dois pipelines; CI no BCB</p></div>
+</div>
+</div>
+<div style="grid-column:1 / span 12;display:flex;align-items:center;gap:16px;padding:20px 8px 0;color:#9BA4AF;font-size:14px">
+<span style="flex:1;height:1px;background:#29313B" aria-hidden="true"></span>
+<span class="mono" style="font-size:12px;letter-spacing:.08em">Python é a base comum aos dois domínios</span>
+<span style="flex:1;height:1px;background:#29313B" aria-hidden="true"></span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="formacao" aria-labelledby="h-form" style="padding:112px 0;border-top:1px solid #29313B">
+<div style="max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start">
+<div style="grid-column:span 4">
+<p class="mono" style="margin:0 0 16px;font-size:12px;letter-spacing:.14em;color:#83A9C7">05 — FORMAÇÃO E CERTIFICAÇÕES</p>
+<h2 id="h-form" style="margin:0 0 20px;font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.02em">Formação e certificações.</h2>
+<p style="margin:0;font-size:16px;line-height:1.65;color:#9BA4AF">Cada certificação entra com instituição, ano, competências e link de verificação. A grade cresce sem mudar a seção.</p>
+</div>
+<div style="grid-column:6 / span 7;display:grid;gap:24px">
+<article style="background:#14181D;border:1px solid #29313B;border-radius:16px;padding:32px">
+<p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.12em;color:#83A9C7">FORMAÇÃO ACADÊMICA</p>
+<h3 style="margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-.01em">Engenharia de Software — UniBrasil</h3>
+<p style="margin:0;font-size:15px">Bacharelado · conclusão em 2026</p>
+</article>
+<article style="background:#14181D;border:1px solid #29313B;border-radius:16px;padding:32px">
+<p class="mono" style="margin:0 0 12px;font-size:12px;letter-spacing:.12em;color:#83A9C7">EXPERIÊNCIA</p>
+<h3 style="margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-.01em">Professor de programação — SEED</h3>
+<p style="margin:0 0 12px;font-size:15px;color:#9BA4AF">Curso técnico em Desenvolvimento de Sistemas · jul/2025 – atual</p>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#C3CAD2">Aulas de Python e Django, revisão de código com os alunos, depuração e boas práticas de desenvolvimento.</p>
+</article>
+<p class="mono" style="margin:16px 0 -8px;font-size:12px;letter-spacing:.12em;color:#C3CAD2">CERTIFICAÇÕES · ÁREA DE DADOS EM DESTAQUE</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<article style="box-sizing:border-box;background:#14181D;border:1px dashed #5A6674;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<p class="mono" style="margin:0;font-size:11px;letter-spacing:.12em;color:#83A9C7">MODELO · DADOS</p>
+<h4 style="margin:0;font-size:18px;font-weight:600;line-height:1.3">[Nome da certificação verificada]</h4>
+<dl style="margin:0;display:grid;gap:8px;font-size:14px;color:#9BA4AF">
+<div style="display:flex;gap:8px"><dt class="mono" style="font-size:12px;width:92px;flex:none">Instituição</dt><dd style="margin:0">[instituição]</dd></div>
+<div style="display:flex;gap:8px"><dt class="mono" style="font-size:12px;width:92px;flex:none">Ano</dt><dd style="margin:0">[AAAA]</dd></div>
+<div style="display:flex;gap:8px"><dt class="mono" style="font-size:12px;width:92px;flex:none">Competências</dt><dd style="margin:0">[competências]</dd></div>
+</dl>
+<a class="lnk" href="#url-verificacao-1" style="margin-top:auto">[URL de verificação]
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</article>
+<article style="box-sizing:border-box;background:#14181D;border:1px dashed #5A6674;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<p class="mono" style="margin:0;font-size:11px;letter-spacing:.12em;color:#83A9C7">MODELO · DADOS</p>
+<h4 style="margin:0;font-size:18px;font-weight:600;line-height:1.3">[Nome da certificação verificada]</h4>
+<dl style="margin:0;display:grid;gap:8px;font-size:14px;color:#9BA4AF">
+<div style="display:flex;gap:8px"><dt class="mono" style="font-size:12px;width:92px;flex:none">Instituição</dt><dd style="margin:0">[instituição]</dd></div>
+<div style="display:flex;gap:8px"><dt class="mono" style="font-size:12px;width:92px;flex:none">Ano</dt><dd style="margin:0">[AAAA]</dd></div>
+<div style="display:flex;gap:8px"><dt class="mono" style="font-size:12px;width:92px;flex:none">Competências</dt><dd style="margin:0">[competências]</dd></div>
+</dl>
+<a class="lnk" href="#url-verificacao-2" style="margin-top:auto">[URL de verificação]
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</article>
+</div>
+<div style="box-sizing:border-box;border:1px dashed #3A4552;border-radius:16px;padding:20px 28px;display:flex;align-items:center;gap:16px;color:#9BA4AF;font-size:14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+Espaço para novas certificações: mesmo card, mesma grade.
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="h-princ" style="padding:112px 0;border-top:1px solid #29313B">
+<div style="max-width:1200px;margin:0 auto;padding:0 32px">
+<p class="mono" style="margin:0 0 16px;font-size:12px;letter-spacing:.14em;color:#83A9C7">06 — PRINCÍPIOS DE ENGENHARIA</p>
+<h2 id="h-princ" style="margin:0 0 56px;font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.02em">Como eu gosto de trabalhar.</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+<div style="border-top:1px solid #3A4552;padding-top:24px"><p class="mono" style="margin:0 0 12px;font-size:12px;color:#83A9C7">01</p><h3 style="margin:0 0 12px;font-size:20px;font-weight:600">Confiabilidade</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#9BA4AF">Pipelines que falham de forma visível e podem ser reexecutados sem surpresas.</p></div>
+<div style="border-top:1px solid #3A4552;padding-top:24px"><p class="mono" style="margin:0 0 12px;font-size:12px;color:#83A9C7">02</p><h3 style="margin:0 0 12px;font-size:20px;font-weight:600">Manutenibilidade</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#9BA4AF">Código e modelos legíveis, testáveis e fáceis de mudar.</p></div>
+<div style="border-top:1px solid #3A4552;padding-top:24px"><p class="mono" style="margin:0 0 12px;font-size:12px;color:#83A9C7">03</p><h3 style="margin:0 0 12px;font-size:20px;font-weight:600">Qualidade de dados</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#9BA4AF">Validações explícitas na entrada e entre camadas, antes de o dado chegar ao consumo.</p></div>
+<div style="border-top:1px solid #3A4552;padding-top:24px"><p class="mono" style="margin:0 0 12px;font-size:12px;color:#83A9C7">04</p><h3 style="margin:0 0 12px;font-size:20px;font-weight:600">Simplicidade arquitetural</h3><p style="margin:0;font-size:15px;line-height:1.65;color:#9BA4AF">A ferramenta mais simples que resolve o problema — e o registro do porquê.</p></div>
+</div>
+</div>
+</section>
+
+<section id="contato" aria-labelledby="h-cont" style="padding:48px 0 112px">
+<div style="max-width:1200px;margin:0 auto;padding:0 32px">
+<div style="background:#14181D;border:1px solid #29313B;border-radius:20px;padding:80px 72px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end">
+<div style="grid-column:span 7">
+<p class="mono" style="margin:0 0 16px;font-size:12px;letter-spacing:.14em;color:#83A9C7">07 — CONTATO</p>
+<h2 id="h-cont" style="margin:0;font-size:48px;line-height:1.1;font-weight:600;letter-spacing:-.025em">Vamos conversar sobre engenharia de software e dados?</h2>
+</div>
+<div style="grid-column:9 / span 4;display:flex;flex-direction:column;gap:12px">
+<a class="btn btn-p" href="mailto:henriquedan1702@gmail.com" style="justify-content:flex-start">E-mail · <span class="mono" style="font-size:13px">henriquedan1702@gmail.com</a>
+<a class="btn btn-s" href="https://www.linkedin.com/in/henrique-daniel-rocha/" style="justify-content:space-between">LinkedIn
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+<a class="btn btn-s" href="https://github.com/henriquerochaa" style="justify-content:space-between">GitHub
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+<a class="btn btn-s" href="/cv.pdf" style="justify-content:space-between">Currículo PDF
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer style="border-top:1px solid #29313B">
+<div style="max-width:1200px;margin:0 auto;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:14px;color:#9BA4AF">
+<span>© 2026 Henrique Daniel da Rocha</span>
+<span class="mono" style="font-size:12px">Software Engineering | Data Engineering</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
