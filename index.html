@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Henrique Daniel da Rocha | Engenharia de Dados</title>
+  <meta name="description" content="Henrique Daniel da Rocha, engenheiro de software em busca da primeira vaga em Engenharia de Dados. Pipelines com Python, SQL, dbt e Airflow." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080b12'/%3E%3Cpath d='M5 10h22M5 16h22M5 22h22' stroke='%23e0b15c' stroke-width='3'/%3E%3C/svg%3E" />
+  <!--@metas-->
+  <noscript><style>#intro, #land, .story, .play { display: none !important; }</style></noscript>
+  <!-- em visita repetida, esconde a abertura antes da primeira pintura -->
+  <script>try { if (sessionStorage.getItem('abertura')) document.write('<style>#intro{display:none}</style>') } catch (e) {}</script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div id="intro">
+    <canvas aria-hidden="true"></canvas>
+    <div class="intro-meta" aria-hidden="true"><b class="intro-year">2000</b><span class="intro-value"></span></div>
+    <div class="intro-center">
+      <p class="intro-name">Henrique Rocha</p>
+      <p class="intro-role">Engenharia de Dados</p>
+    </div>
+    <button type="button" class="intro-skip">entrar ↵</button>
+  </div>
+  <canvas id="land" aria-hidden="true"></canvas>
+  <header class="top">
+    <a href="#inicio" class="logo">HDR<i>.</i></a>
+    <nav>
+      <a href="#projetos">Projetos</a>
+      <a href="#competencias">Competências</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section id="inicio" class="hero">
+      <div class="intro">
+      <p class="eyebrow">Data Engineering · Software Engineering</p>
+      <h1>Henrique Daniel<br>da Rocha</h1>
+      <p class="headline">Pipelines de dados que só publicam o que <em>passa nas verificações</em>.</p>
+      <ul class="stack hero-stack" aria-label="Principais tecnologias"><li>Python</li><li>SQL</li><li>dbt</li><li>Airflow</li><li>DuckDB</li><li>PostgreSQL</li></ul>
+      <p class="lead">Bacharel em Engenharia de Software (UniBrasil, 2026), em busca da primeira vaga em Engenharia de Dados. Colombo, PR · presencial, híbrido ou remoto.</p>
+      <div class="actions">
+        <a class="btn solid" href="#projetos">Ver projetos</a>
+        <a class="btn" href="https://github.com/henriquerochaa" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/henrique-daniel-rocha/" target="_blank" rel="noopener">LinkedIn</a>
+        <!--@cv-->
+      </div>
+      </div>
+      <div id="bcb" class="panel bcb"><!--@bcb--></div>
+    </section>
+
+    <section id="projetos">
+      <header class="sec-head">
+        <span class="tag">Projetos</span>
+        <h2>Dois pipelines, documentados de ponta a ponta</h2>
+        <p>Cada um registra arquitetura, decisões, testes e limitações. Selecione uma etapa para ver o que ela faz.</p>
+      </header>
+      <div id="story" class="story">
+        <div class="story-text">
+          <span class="kicker">Olist · cada ponto vale 100 pedidos</span>
+          <p class="story-step">99.441 pedidos, todos misturados.</p>
+          <p class="story-step">Separados pela situação da entrega. Nenhum some em silêncio.</p>
+          <p class="story-step">Atrasou, a nota média cai para <em>2,27</em>. Antes do prazo era 4,29.</p>
+        </div>
+        <canvas role="img" aria-label="Pontos agrupando 99.441 pedidos por situação de entrega. Nota média: antes do prazo 4,29; no dia 4,04; atrasada 2,27; não entregue 1,75."></canvas>
+        <small>Descritivo, não causal. Os 8 pedidos entregues sem data real não formam um ponto.</small>
+      </div>
+      <div id="casos"><!--@casos--></div>
+
+      <article class="panel other">
+        <div>
+          <span class="kicker">Também construí · RAG offline</span>
+          <h3>TrabalhoRag</h3>
+          <p>API de perguntas e respostas sobre três PDFs do IPARDES, que roda sem internet depois do setup: busca vetorial, diversificação por MMR, reranker e LLM local.</p>
+          <ul class="stack"><li>Python</li><li>FastAPI</li><li>FAISS</li><li>sentence-transformers</li><li>Ollama</li><li>Streamlit</li><li>Docker</li></ul>
+        </div>
+        <a class="btn" href="https://github.com/henriquerochaa/TrabalhoRag" target="_blank" rel="noopener">Repositório ↗</a>
+      </article>
+    </section>
+
+    <section id="competencias">
+      <header class="sec-head">
+        <span class="tag">Competências</span>
+        <h2>O que já usei e o que estudei</h2>
+        <p class="legend"><span class="chip used">Usada em projeto</span><span class="chip">Estudada em cursos e labs</span></p>
+      </header>
+      <div id="skills" class="skill-grid"><!--@skills--></div>
+    </section>
+
+    <section id="trajetoria">
+      <header class="sec-head">
+        <span class="tag">Trajetória</span>
+        <h2>Da Engenharia de Software para os dados</h2>
+      </header>
+      <div class="about">
+        <img id="foto" src="/src/assets/foto.webp" alt="Retrato de Henrique Daniel da Rocha" width="720" height="960" />
+        <div>
+          <p>Durante a graduação, fui sendo puxado para a parte dos dados: entender de onde eles vêm e o que precisa acontecer para que um número numa tabela mereça confiança.</p>
+          <p>Desde 2025 dou aula de programação, incluindo banco de dados e SQL. Revisar código com os alunos mudou o jeito como escrevo o meu: se uma decisão é difícil de explicar, eu volto e refaço.</p>
+          <ol class="timeline">
+            <li><time>2025 – atual</time><strong>Professor de Programação</strong><span>Curso Técnico em Desenvolvimento de Sistemas · SEED-PR. Python, Django, banco de dados e SQL; revisão de código e depuração em sala.</span></li>
+            <li><time>2026</time><strong>Engenharia de Software</strong><span>UniBrasil · bacharelado concluído.</span></li>
+            <li><time>Agora</time><strong>Estudando</strong><span>Apache Spark, Databricks, Delta Lake e workloads analíticos na AWS.</span></li>
+          </ol>
+        </div>
+      </div>
+      <article class="panel cert">
+        <img id="cert" src="/src/assets/cert.webp" alt="Certificado profissional DeepLearning.AI Data Engineering" width="640" height="495" loading="lazy" />
+        <div>
+          <span class="kicker">Certificado profissional · nov. 2026</span>
+          <h3>DeepLearning.AI Data Engineering</h3>
+          <p>DeepLearning.AI e Amazon Web Services, via Coursera.</p>
+          <ul id="cursos"><!--@cursos--></ul>
+          <a class="btn" href="https://coursera.org/verify/professional-cert/3I5PQUWXSZFI" target="_blank" rel="noopener">Verificar certificado ↗</a>
+        </div>
+      </article>
+      <h3 class="sub-head">Livros</h3>
+      <ul class="shelf"><!--@livros--></ul>
+    </section>
+
+    <section id="contato" class="contact">
+      <span class="tag">Contato</span>
+      <h2>Vamos conversar</h2>
+      <p>Se você tem uma vaga júnior em dados ou quer falar sobre um dos projetos, me escreva.</p>
+      <a class="mail" href="mailto:henriquedan1702@gmail.com">henriquedan1702@gmail.com</a>
+      <div class="actions">
+        <button class="btn solid" id="copiar">Copiar e-mail</button>
+        <a class="btn" href="https://www.linkedin.com/in/henrique-daniel-rocha/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/henriquerochaa" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <footer>Henrique Daniel da Rocha · Colombo, PR · <a href="#inicio">voltar ao topo ↑</a></footer>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
