@@ -14,7 +14,7 @@ const pessoa = {
   name: 'Henrique Daniel da Rocha',
   url: SITE,
   description: DESCRICAO,
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'UniBrasil' },
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'UniBrasil' },
   address: { '@type': 'PostalAddress', addressLocality: 'Colombo', addressRegion: 'PR', addressCountry: 'BR' },
   knowsAbout: ['Engenharia de Dados', 'Python', 'SQL', 'dbt', 'Apache Airflow'],
   sameAs: ['https://github.com/henriquerochaa', 'https://www.linkedin.com/in/henrique-daniel-rocha/'],
