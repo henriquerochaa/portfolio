@@ -32,7 +32,7 @@ const estudo = (c) => `<details class="study"><summary>Ler estudo de caso</summa
 </details>`
 
 export const conteudo = {
-  casos: map(projetos, (p) => `<article class="panel case">
+  casos: map(projetos, (p) => `<article class="panel case" id="${p.id}">
     <span class="kicker">${esc(p.kicker)}</span>
     <h3>${esc(p.titulo)}</h3>
     <p class="summary">${esc(p.resumo)}</p>

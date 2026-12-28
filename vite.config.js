@@ -38,7 +38,7 @@ const prerender = {
     order: 'pre',
     handler(html) {
       // o botão de currículo só existe se o PDF estiver em public/cv.pdf
-      const cv = existsSync(new URL('./public/cv.pdf', import.meta.url)) ? '<a class="btn" href="./cv.pdf" download="Henrique-Daniel-Rocha-CV.pdf">Baixar CV (PDF)</a>' : ''
+      const cv = existsSync(new URL('./public/cv.pdf', import.meta.url)) ? '<a class="btn solid" href="./cv.pdf" download="Henrique-Daniel-Rocha-CV.pdf">Baixar CV (PDF)</a>' : ''
       const partes = { ...conteudo, metas, cv }
       return html.replace(/<!--@(\w+)-->/g, (_, nome) => partes[nome])
     },

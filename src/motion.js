@@ -30,7 +30,7 @@ export function abertura({ reduced, lenis, aoAbrir }) {
     visto = sessionStorage.getItem('abertura') === '1'
     sessionStorage.setItem('abertura', '1')
   } catch { /* armazenamento bloqueado: a abertura só toca de novo */ }
-  if (reduced || visto) { root.remove(); return aoAbrir(false) }
+  if (reduced || visto || innerWidth <= 900) { root.remove(); return aoAbrir(false) }
   lenis?.stop()
   const atras = document.querySelectorAll('.skip, header, main')
   atras.forEach((n) => (n.inert = true))
@@ -73,11 +73,11 @@ export function abertura({ reduced, lenis, aoAbrir }) {
   addEventListener('keydown', pular)
   root.addEventListener('click', abrir)
   const tl = gsap.timeline({ onComplete: abrir })
-    // cerca de 2,5 s, mais 1 s da cortina
-    .to(state, { p: 1, duration: 1.9, ease: 'power2.inOut', onUpdate: draw })
-    .from(nome.chars, { yPercent: 110, duration: 0.8, stagger: 0.025, ease: 'expo.out' }, 0.7)
-    .from(root.querySelector('.intro-role'), { opacity: 0, letterSpacing: '.6em', duration: 0.9 }, 1.2)
-    .to({}, { duration: 0.4 })
+    // cerca de 1,4 s, mais 1 s da cortina
+    .to(state, { p: 1, duration: 1.1, ease: 'power2.inOut', onUpdate: draw })
+    .from(nome.chars, { yPercent: 110, duration: 0.8, stagger: 0.02, ease: 'expo.out' }, 0.2)
+    .from(root.querySelector('.intro-role'), { opacity: 0, letterSpacing: '.6em', duration: 0.7 }, 0.5)
+    .to({}, { duration: 0.2 })
 }
 
 /* ---------- fundo: cada ano é uma linha; rolar a página avança no tempo ---------- */
@@ -95,6 +95,7 @@ export function paisagem(canvas, { reduced }) {
     pos += (clamp(scrollY / total) * (anos.length - 1) - pos) * (reduced ? 1 : 0.12)
     mouse.sx += (mouse.x - mouse.sx) * 0.08
     g.clearRect(0, 0, w, h)
+    canvas.style.setProperty('--fundo', 0.12 + 0.88 * clamp(scrollY / innerHeight))
     for (let i = anos.length - 1; i >= 0; i--) {
       const z = i - pos // distância em anos até a câmera
       if (z < -0.6 || z > 14) continue
@@ -175,7 +176,7 @@ export function pedidos(root, { reduced }) {
     passos.forEach((el, i) => el.classList.toggle('on', i === atual))
   }
   if (reduced) passos.forEach((el) => el.classList.add('on'))
-  else ScrollTrigger.create({ trigger: root, start: 'top top', end: () => (innerWidth > 900 ? '+=220%' : '+=150%'), pin: true, scrub: true, onUpdate: (st) => { p = st.progress; draw() } })
+  else ScrollTrigger.create({ trigger: root, start: 'top top', end: () => (innerWidth > 900 ? '+=120%' : '+=80%'), pin: true, scrub: true, onUpdate: (st) => { p = st.progress; draw() } })
   new ResizeObserver(draw).observe(canvas)
   document.fonts.ready.then(draw)
 }

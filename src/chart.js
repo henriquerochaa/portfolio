@@ -39,7 +39,7 @@ export function createChart(root) {
 
   const eixo = el('div', 'bcb-axis')
   eixo.append(el('span', '', mes(meses[0][0])), el('span', '', mes(meses[n - 1][0])))
-  const fonte = el('p', 'note', `API SGS, séries 1, 432 e 433: as mesmas que meu pipeline ingere. Coletado em ${coletado}.`)
+  const fonte = el('p', 'note', `API SGS, séries 1, 432 e 433: as mesmas do meu pipeline; este gráfico é gerado por um script do site. Coletado em ${coletado}.`)
   const anos = meses.filter((m, i) => i === n - 1 || meses[i + 1][0].slice(0, 4) !== m[0].slice(0, 4))
   const tabela = el('table')
   for (const [i, linha] of [['Fim de', 'Dólar', 'Selic', 'IPCA 12m'], ...anos.map((m) => [mes(m[0]), ...SERIES.map((s) => s.fmt(m[s.col]))])].entries()) {
